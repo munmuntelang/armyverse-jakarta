@@ -32,3 +32,10 @@ Home (countdown + day picker + search with suggestions), Checklist (per show day
 
 - Most Jakarta rules come from Indonesian media quoting the promoter, because the promoter's Instagram posts weren't readable. Tags in the app say which is which.
 - Not found anywhere: bag size in cm, lockers, power-bank limits, gate-by-category map, parking and road closures, exact late-night transit hours, forecast for the show days.
+
+## Screen tracking (v1.5)
+
+The app is one page, so Vercel Analytics used to show only "/". From v1.5 each screen is sent as its own page view:
+/home, /checklist, /guide/ls, /guide/bag, /guide/merch, /guide/there, /guide/back, /guide/cam, /ticket, /outfit and /search.
+Open Vercel > your project > Analytics > Pages to see them. Page views only, so it works on the free plan (custom events need Pro).
+Tracking runs only on the live https site, never on localhost or inside Claude.

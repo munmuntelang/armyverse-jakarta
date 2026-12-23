@@ -747,7 +747,8 @@ function localTime(ts){try{return new Date(ts).toLocaleTimeString([],{hour:'2-di
 
 /* ---------- routing ---------- */
 var TABS=['home','checklist','guide','ticket','outfit'],SUBS=['ls','bag','merch','there','back','cam'];
-var pending=null;
+var pending=null,lastScreen='';
+function track(p){if(p===lastScreen)return;lastScreen=p;try{if(window.__trk)window.__trk(p)}catch(e){}}
 function setSub(s){if(SUBS.indexOf(s)<0)s='ls';$$('#guideChips button').forEach(function(b){var on=b.dataset.sub===s;b.classList.toggle('on',on);b.setAttribute('aria-selected',String(on))});$$('.sub').forEach(function(el){el.hidden=el.dataset.sub!==s});store.set('sub',s)}
 function route(){
   var h=location.hash.replace('#','').split('/'),t=h[0],s=h[1];
@@ -755,6 +756,7 @@ function route(){
   $$('.view').forEach(function(v){v.hidden=v.dataset.view!==t});
   $$('.tabbar button').forEach(function(b){if(b.dataset.tab===t)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
   if(t==='guide')setSub(s||store.get('sub','ls'));
+  track('/'+t+(t==='guide'?'/'+store.get('sub','ls'):''));
   if(pending){var id=pending;pending=null;setTimeout(function(){flash(id)},40)}else window.scrollTo(0,0);
 }
 function go(path,anchor){var p=path.replace('#','');pending=anchor||null;if(location.hash.replace('#','')===p)route();else location.hash=p}
@@ -966,9 +968,9 @@ function snippet(e,terms){var bl=e.bl,pos=-1;for(var i=0;i<terms.length&&pos<0;i
   if(pos<0)pos=0;var s=Math.max(0,pos-40),txt=e.body.slice(s,s+130);return (s>0?'…':'')+txt+(s+130<e.body.length?'…':'')}
 function hl(txt,terms){var out=esc(txt);terms.forEach(function(t){if(t.length<2)return;var re=new RegExp('('+t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','ig');out=out.replace(re,'<mark>$1</mark>')});return out}
 var sheet=$('searchSheet'),qi=$('q'),lastFocus=null;
-function openSearch(pre){lastFocus=document.activeElement;if(!IDX.length)buildIndex();sheet.hidden=false;['.top','main','.tabbar'].forEach(function(s){var el=document.querySelector(s);if(el)el.setAttribute('inert','')});
+function openSearch(pre){track('/search');lastFocus=document.activeElement;if(!IDX.length)buildIndex();sheet.hidden=false;['.top','main','.tabbar'].forEach(function(s){var el=document.querySelector(s);if(el)el.setAttribute('inert','')});
   qi.value=pre||'';renderSearch();setTimeout(function(){qi.focus()},30)}
-function closeSearch(){sheet.hidden=true;['.top','main','.tabbar'].forEach(function(s){var el=document.querySelector(s);if(el)el.removeAttribute('inert')});if(lastFocus&&lastFocus.focus)setTimeout(function(){lastFocus.focus()},0)}
+function closeSearch(){lastScreen='';sheet.hidden=true;['.top','main','.tabbar'].forEach(function(s){var el=document.querySelector(s);if(el)el.removeAttribute('inert')});if(lastFocus&&lastFocus.focus)setTimeout(function(){lastFocus.focus()},0)}
 function phaseSuggest(){var n=Date.now();
   if(n<at(26,0,0))return['Wristband exchange','Lightstick on a plane','Bag rules','Which MRT station?'];
   if(n<=at(29,23,59))return['Getting home after','Merch booths','Bag rules','Rain plan'];
@@ -1021,7 +1023,12 @@ renderTickets();resetForm();setDay(day);route();buildIndex();
     window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};
     var standalone=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone;
     window.vaq=window.vaq||[];window.vaq.push(['beforeSend',function(e){if(standalone&&e&&e.url){try{var u=new URL(e.url);u.searchParams.set('src','app');e.url=u.toString()}catch(x){}}return e}]);
-    ['/_vercel/speed-insights/script.js','/_vercel/insights/script.js'].forEach(function(src){var t=document.createElement('script');t.defer=true;t.src=src;document.body.appendChild(t)});
+    /* One URL, many screens: each screen is sent as its own page view (for example /guide/ls), so Vercel Analytics > Pages lists them.
+       Automatic tracking is off for the insights script, so the first screen is sent by hand below. Page views only, no custom events. */
+    window.__trk=function(path){try{window.va&&window.va('pageview',{route:path,path:path})}catch(e){}};
+    ['/_vercel/speed-insights/script.js','/_vercel/insights/script.js'].forEach(function(src){var t=document.createElement('script');t.defer=true;t.src=src;if(src.indexOf('/insights/')>0&&src.indexOf('speed')<0)t.dataset.disableAutoTrack='1';document.body.appendChild(t)});
+    var first=location.hash.replace('#','').split('/'),ft=first[0];if(['home','checklist','guide','ticket','outfit'].indexOf(ft)<0)ft='home';
+    window.__trk('/'+ft+(ft==='guide'?'/'+(first[1]||'ls'):''));
   }catch(e){}
 })();
 </script>
