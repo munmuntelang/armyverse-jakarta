@@ -1,6 +1,6 @@
 /* ARMYVERSE – Jakarta Concert Edition service worker.
    Bump VERSION whenever any cached file changes, so phones replace their saved copy. */
-const VERSION = 'jktkit-v3-2026-12-24';
+const VERSION = 'jktkit-v3b-2026-12-24';
 const CORE = [
   './',
   './index.html',
