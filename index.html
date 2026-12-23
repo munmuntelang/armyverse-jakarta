@@ -225,11 +225,24 @@ details.card ul{font-size:14px}
     <button class="tile" data-go="outfit"><svg class="ic"><use href="#i-shirt"/></svg><b>Outfit inspo</b><small>Looks for Jakarta weather</small></button>
   </div>
 
-  <div class="card" id="c-times" data-s="Show-day timings" data-kw="time gate open door doors showtime start 11:00 16:30 19:00 army zone schedule rundown">
+  <div class="card" id="c-times" data-s="Show-day timings" data-kw="time gate open door doors showtime start 11:00 15:00 16:00 16:30 19:00 army zone schedule rundown soundcheck sound check vip">
     <h3>Show-day timings <span class="pill p-rep">Reported</span></h3>
     <ul class="tl" id="tl"></ul>
     <p class="small" id="tzNote"></p>
-    <p class="src">Rundown shared by promoter iMe Indonesia (@ime_indonesia) and reported by Metro TV and Medcom on 21 Dec. Same on all 3 days. Re-check the post for changes.</p>
+    <p class="src">Rundown shared by promoter iMe Indonesia (@ime_indonesia) and reported by Metro TV and Medcom on 21 Dec. Same on all 3 days. Soundcheck times are for VIP Package holders only. Re-check the post for changes.</p>
+  </div>
+
+  <div class="card" id="c-sc" data-s="VIP soundcheck: times and who can attend" data-kw="soundcheck sound check vip package early entry vip door 15:00 16:00 laminate lanyard rehearsal">
+    <h3>VIP soundcheck <span class="pill p-rep">Reported</span></h3>
+    <ul class="chk">
+      <li><b>15:00 WIB:</b> VIP door opens for soundcheck.</li>
+      <li><b>16:00 WIB:</b> soundcheck starts.</li>
+      <li><b>16:30 WIB:</b> general door opens. <b>19:00 WIB:</b> show starts.</li>
+    </ul>
+    <p>Soundcheck is a benefit of the <b>VIP Package</b> ticket only. Other categories can't join, so use the general door times.</p>
+    <div class="note info"><b>Tip:</b> the soundcheck access and VIP laminate and lanyard are handed over together with your e-voucher exchange, so don't skip that step. See the Ticket tab.</div>
+    <div class="note"><b>Check:</b> the promoter's rundown is the same for all 3 days. Which door or queue VIP uses is not published, so follow the signs and staff.</div>
+    <p class="src"><a href="https://www.metrotvnews.com/read/NxGCX5xy-rundown-konser-bts-di-jakarta-ini-jadwal-lengkapnya" target="_blank" rel="noopener">Metro TV, 21 Dec</a> (iMe rundown), <a href="https://www.metrotvnews.com/read/b2lCXrxD-jadwal-dan-lokasi-penukaran-tiket-konser-bts-di-jakarta-serta-syarat-diwakilkan" target="_blank" rel="noopener">Metro TV on exchange</a></p>
   </div>
 
   <div class="card" id="c-legend" data-s="How to read the tags" data-kw="official reported tip check verify label legend source">
@@ -771,7 +784,7 @@ function tick(){
 }
 setInterval(tick,1000);
 
-var TL=[[9,0,'Wristband exchange (show day only)','Basketball Hall GBK, until 19:00'],[11,0,'Venue gates open','ARMY Zone and merch booths open'],[16,30,'General door opens','Entry for regular tickets'],[17,0,'ARMY Zone closes','Gift set pickup ends'],[19,0,'BTS on stage','Show start']];
+var TL=[[9,0,'Wristband exchange (show day only)','Basketball Hall GBK, until 19:00'],[11,0,'Venue gates open','ARMY Zone and merch booths open'],[15,0,'VIP door opens (soundcheck)','VIP Package holders only'],[16,0,'VIP soundcheck starts','VIP Package holders only'],[16,30,'General door opens','Entry for regular tickets'],[17,0,'ARMY Zone closes','Gift set pickup ends'],[19,0,'BTS on stage','Show start']];
 function renderTimeline(){
   $('tl').innerHTML=TL.map(function(e){var ts=at(day,e[0],e[1]);var past=Date.now()>ts;
     var t=String(e[0]).padStart(2,'0')+':'+String(e[1]).padStart(2,'0');
@@ -822,7 +835,7 @@ var CL=[
 {g:'Show day',id:'c-cl-4',kw:'checklist show day timeline gates door arrive eat water home',items:[
  ['d1','Eat properly and drink water before you queue','Outside food and drink can\'t go in.'],
  ['d2','Sunscreen on, poncho in the bag'],
- ['d3','Leave early: venue gates open 11:00, door 16:30','',['home',null]],
+ ['d3','Leave early: venue gates open 11:00, door 16:30','VIP soundcheck: door 15:00, starts 16:00.',['home','c-sc']],
  ['d4','Wristband on and kept on','Only the wristband gets you in, not the voucher.'],
  ['d5','ARMY Zone and merch before the rush','ARMY Zone 11:00–17:00.',['guide/merch','c-merch-az']],
  ['d6','Find your gate and seat well before 19:00','Use the gate on your ticket or wristband.',['guide/there','c-there-gates']],
@@ -932,7 +945,7 @@ var IDX=[],SYN={
  time:['timings','schedule','gate','door'],schedule:['timings','time','rundown'],start:['show','time','19:00'],
  sim:['esim','data','abroad'],money:['cash','idr','rupiah'],cash:['idr','rupiah'],visa:['passport'],
  locker:['storage','bag'],hotel:['stay','accommodation'],scalper:['jastip','resale','scam'],resale:['scalper','jastip','scam']};
-var POP=['Lightstick on a plane','Pair my lightstick','Power bank limit','Freebies','Wristband exchange','Bag rules','Which MRT station?','Can I bring an umbrella?','Getting home after','Merch booths','iPhone camera settings','Rain plan'];
+var POP=['Soundcheck time','Lightstick on a plane','Pair my lightstick','Power bank limit','Freebies','Wristband exchange','Bag rules','Which MRT station?','Can I bring an umbrella?','Getting home after','Merch booths','iPhone camera settings','Rain plan'];
 var POPQ={'Lightstick on a plane':'lightstick plane','Wristband exchange':'wristband exchange','Bag rules':'bag banned','Which MRT station?':'mrt station','Can I bring an umbrella?':'umbrella','Getting home after':'getting home','Merch booths':'merch booth','Rain plan':'rain','iPhone camera settings':'iphone camera'};
 function plain(el){var h=el.innerHTML.replace(/<button[^>]*class="go"[\s\S]*?<\/button>/g,' ').replace(/<svg[\s\S]*?<\/svg>/g,' ').replace(/<[^>]+>/g,' ');var t=document.createElement('textarea');t.innerHTML=h;return t.value.replace(/\s+/g,' ').trim()}
 function buildIndex(){IDX=[];$$('[data-s]').forEach(function(el){
