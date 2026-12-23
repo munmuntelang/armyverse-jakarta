@@ -1,0 +1,1016 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ARMYVERSE – Jakarta Concert Edition</title>
+<meta name="description" content="Fan-made companion for BTS WORLD TOUR ARIRANG in Jakarta, 26, 27 and 29 December 2026.">
+<meta name="theme-color" content="#3b1470">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ARMYVERSE JKT">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a calm, warm friend who already checked the details. IDEA: a boarding-pass-and-guidebook app for three nights at GBK.
+   COLOUR: deep violet + lavender, a Jakarta-red accent (ARIRANG). TYPE: Fraunces display + Outfit text.
+   LAYOUT: one phone-width column (also on desktop), fixed 5-tab bar, sheet-style search. */
+:root{--bg:#faf7f2;--card:#fff;--card2:#f3edfb;--ink:#1f1430;--mute:#655a77;--line:#e8e0ef;--vio:#4b1d8f;--lav:#ece2fb;--pink:#b5285f;--pinks:#ffe3ef;--red:#c8102e;
+--ok:#1d7a4f;--okbg:#e3f5ec;--warn:#9a5a00;--warnbg:#fff1dc;--info:#2b5ca8;--infobg:#e3edfb;--grey:#5d5d6b;--greybg:#eeeef2;
+--r:20px;--top:calc(56px + env(safe-area-inset-top));--tab:calc(66px + env(safe-area-inset-bottom));--maxw:520px}
+@media (prefers-color-scheme:dark){:root{--bg:#120a1f;--card:#1d1230;--card2:#26183d;--ink:#f3ecfb;--mute:#b4a7c8;--line:#33234d;--vio:#c9aefc;--lav:#2a1b44;--pink:#ff8cbb;--pinks:#3d1a33;--red:#ff6b81;
+--ok:#6fd3a0;--okbg:#173527;--warn:#f3bf6a;--warnbg:#3a2a10;--info:#8db6f5;--infobg:#172a4a;--grey:#b9b9c6;--greybg:#2a2a35;color-scheme:dark}}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:calc(var(--top) + 12px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Outfit,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;line-height:1.15;text-wrap:balance}
+h2{font:600 clamp(25px,7vw,30px)/1.12 Fraunces,Georgia,serif;letter-spacing:-.01em;margin-bottom:6px}
+h3{font-size:17px;font-weight:700}
+p{margin:0 0 10px}
+a{color:var(--vio);text-underline-offset:3px}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+input,select{min-height:46px;font-size:16px;border-radius:14px;border:1px solid var(--line);background:var(--card);padding:8px 12px;width:100%}
+label{display:block;font-size:14px;color:var(--mute);margin:12px 0 5px}
+:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+.ic{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.small{font-size:13.5px;color:var(--mute);line-height:1.45}
+.lead{color:var(--mute);margin:0 0 14px;font-size:15.5px}
+.app{max-width:var(--maxw);margin:0 auto;min-height:100vh;background:var(--bg)}
+@media (min-width:560px){body{background:linear-gradient(160deg,#2d0f57,#120a1f)}.app{box-shadow:0 0 0 1px #ffffff22,0 20px 80px #0008}}
+.top{position:sticky;top:0;z-index:40;height:var(--top);padding:env(safe-area-inset-top) 14px 0;display:flex;align-items:center;gap:10px;background:var(--bg);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:9px;margin-right:auto;font:600 19px Fraunces,Georgia,serif;white-space:nowrap}
+.brand i{width:28px;height:28px;border-radius:9px;background:linear-gradient(135deg,#5b2a9e,#2d0f57);display:grid;place-items:center;color:#fff;font:700 11px Outfit,sans-serif;font-style:normal}
+.brand span{display:flex;flex-direction:column;line-height:1.05}.brand small{font:500 11px Outfit,sans-serif;color:var(--mute);margin-top:2px}
+.net{font-size:12px;font-weight:700;border-radius:99px;padding:4px 10px;background:var(--warnbg);color:var(--warn)}
+.iconbtn{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);display:grid;place-items:center}
+.warnbar{margin:10px 14px 0;padding:10px 12px;border-radius:14px;background:var(--warnbg);color:var(--warn);font-size:14px;display:flex;gap:8px;align-items:flex-start}
+main{padding:14px 14px calc(var(--tab) + 22px)}
+.tabbar{position:fixed;left:50%;transform:translateX(-50%);width:min(100%,var(--maxw));bottom:0;z-index:50;height:var(--tab);padding-bottom:env(safe-area-inset-bottom);display:grid;grid-template-columns:repeat(5,1fr);background:var(--card);border-top:1px solid var(--line)}
+.tabbar button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border:0;background:none;color:var(--mute);font-size:11.5px;font-weight:600;position:relative;min-height:56px}
+.tabbar button .ic{width:24px;height:24px}
+.tabbar button[aria-current=page]{color:var(--vio)}
+.tabbar button[aria-current=page]::before{content:"";position:absolute;top:5px;width:52px;height:32px;border-radius:99px;background:var(--lav);z-index:-1}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin:0 0 12px}
+.card h3{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.card.flash{animation:flash 2.4s ease}
+@keyframes flash{0%,60%{box-shadow:0 0 0 3px var(--pink)}100%{box-shadow:0 0 0 0 transparent}}
+.pill{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:700;letter-spacing:.02em;border-radius:99px;padding:3px 9px;white-space:nowrap}
+.pill::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.p-off{background:var(--okbg);color:var(--ok)}.p-rep{background:var(--infobg);color:var(--info)}
+.p-tip{background:var(--lav);color:var(--vio)}.p-chk{background:var(--warnbg);color:var(--warn)}
+.src{font-size:12.5px;color:var(--mute);margin:10px 0 0}.src a{color:var(--mute)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:8px 16px;border-radius:14px;border:1px solid var(--line);background:var(--card);font-weight:600;text-decoration:none;color:var(--ink)}
+.btn:active{transform:scale(.97)}.btn .ic{width:18px;height:18px}
+.btn.pri{background:var(--vio);border-color:transparent;color:var(--bg)}
+.btn.sm{min-height:40px;padding:6px 12px;font-size:14px}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+ul.ul{margin:0;padding-left:20px}ul.ul li{margin:5px 0}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:0}
+.kv dt{color:var(--mute);font-size:14px}.kv dd{margin:0;font-weight:600}
+/* hero */
+.hero{border-radius:26px;padding:18px;color:#fff;background:radial-gradient(120% 90% at 100% 0%,#c8102e55,transparent 55%),linear-gradient(160deg,#4b1d8f,#21073f);margin-bottom:12px;position:relative;overflow:hidden}
+.hero .eye{font-size:12px;letter-spacing:.14em;font-weight:700;opacity:.85;text-transform:uppercase}
+.hero h1{font:600 28px/1.1 Fraunces,Georgia,serif;margin:6px 0 4px}
+.hero p{margin:0;opacity:.85;font-size:14.5px}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:14px 0}
+.seg button{border:1px solid #ffffff44;background:#ffffff14;color:#fff;border-radius:14px;min-height:54px;font-weight:600;line-height:1.2;padding:6px 4px}
+.seg button small{display:block;font-weight:500;opacity:.8;font-size:12px}
+.seg button[aria-pressed=true]{background:#fff;color:#2d0f57;border-color:#fff}
+.seg.light button{color:var(--ink);background:var(--card);border-color:var(--line)}
+.seg.light button[aria-pressed=true]{background:var(--vio);color:var(--bg);border-color:transparent}
+.cd{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;text-align:center}
+.cd div{background:#ffffff1a;border-radius:14px;padding:10px 0}
+.cd b{display:block;font:600 30px/1 Fraunces,Georgia,serif;font-variant-numeric:tabular-nums}
+.cd span{font-size:11.5px;opacity:.8;letter-spacing:.06em;text-transform:uppercase}
+.cdmsg{background:#ffffff1a;border-radius:14px;padding:16px;text-align:center;font-size:18px;font-weight:600}
+.next{margin-top:12px;font-size:14px;opacity:.95;display:flex;gap:8px;align-items:center}
+.searchfake{display:flex;align-items:center;gap:10px;width:100%;min-height:52px;border-radius:16px;border:1px solid var(--line);background:var(--card);padding:0 14px;color:var(--mute);text-align:left;margin-bottom:10px}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none;margin:0 -14px;padding-left:14px;padding-right:14px}
+.chips::-webkit-scrollbar{display:none}
+.chips button{flex:none;border:1px solid var(--line);background:var(--card);border-radius:99px;padding:8px 14px;font-size:14px;font-weight:600;min-height:40px}
+.chips button.on{background:var(--ink);color:var(--bg);border-color:transparent}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.tile{display:flex;flex-direction:column;gap:6px;text-align:left;border:1px solid var(--line);background:var(--card);border-radius:18px;padding:14px;min-height:96px}
+.tile .ic{color:var(--vio);width:26px;height:26px}.tile b{font-size:15px;line-height:1.2}.tile small{color:var(--mute);font-size:12.5px;line-height:1.3}
+.tl{list-style:none;margin:0;padding:0}
+.tl li{display:grid;grid-template-columns:72px 1fr;gap:10px;padding:9px 0;border-top:1px dashed var(--line)}
+.tl li:first-child{border-top:0}.tl time{font-weight:700;font-variant-numeric:tabular-nums}.tl em{display:block;font-style:normal;font-size:12.5px;color:var(--mute)}
+.tl li.past{opacity:.5}
+.do{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:1px solid var(--line);background:var(--card2);border-radius:14px;padding:10px 12px;margin-top:8px;min-height:48px;font-weight:600}
+.do .ic{color:var(--vio);width:20px;height:20px}
+.do span{flex:1}
+/* checklist */
+.prog{height:10px;border-radius:99px;background:var(--line);overflow:hidden;margin:8px 0 4px}
+.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--vio),var(--pink));transition:width .3s}
+.ck{display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-top:1px solid var(--line);cursor:pointer;margin:0;color:var(--ink);font-size:16px}
+.ck:first-of-type{border-top:0}
+.ck input{appearance:none;-webkit-appearance:none;width:26px;height:26px;min-height:26px;flex:none;border-radius:8px;border:2px solid var(--vio);background:var(--card);padding:0;margin-top:1px;display:grid;place-items:center}
+.ck input:checked{background:var(--vio)}
+.ck input:checked::after{content:"";width:6px;height:12px;border:solid var(--bg);border-width:0 3px 3px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.ck .t{flex:1}.ck .t small{display:block;color:var(--mute);font-size:13.5px;line-height:1.4;margin-top:2px}
+.ck input:checked~.t b{text-decoration:line-through;opacity:.55}
+.ck .go{font-size:13px;font-weight:700;color:var(--vio);background:none;border:0;padding:4px 0;min-height:32px;text-align:left}
+/* lists with icons */
+.chk,.nox,.stp{list-style:none;margin:0;padding:0}
+.chk li,.nox li{position:relative;padding:6px 0 6px 28px}
+.chk li::before,.nox li::before{content:"";position:absolute;left:2px;top:11px;width:16px;height:16px;border-radius:50%}
+.chk li::before{background:var(--okbg);box-shadow:inset 0 0 0 2px var(--ok)}
+.nox li::before{background:var(--pinks);box-shadow:inset 0 0 0 2px var(--pink)}
+.stp{counter-reset:s}.stp li{counter-increment:s;position:relative;padding:8px 0 8px 38px}
+.stp li::before{content:counter(s);position:absolute;left:0;top:8px;width:26px;height:26px;border-radius:50%;background:var(--lav);color:var(--vio);font-weight:700;font-size:14px;display:grid;place-items:center}
+.note{border-radius:14px;padding:10px 12px;font-size:14.5px;margin-top:10px;background:var(--warnbg);color:var(--warn)}
+.note.ok{background:var(--okbg);color:var(--ok)}.note.info{background:var(--infobg);color:var(--info)}
+/* ticket */
+.tk{border-radius:20px;border:1px solid var(--line);background:var(--card);margin-bottom:12px;overflow:hidden}
+.tk header{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 16px;background:linear-gradient(135deg,#4b1d8f,#2d0f57);color:#fff}
+.tk header b{font:600 18px Fraunces,Georgia,serif}.tk header span{font-size:12.5px;opacity:.85}
+.tk .bd{padding:14px 16px;border-top:2px dashed var(--line)}
+.tk .copy{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--card2);border-radius:10px;min-height:34px;padding:2px 9px;font-weight:600;font-size:14px;margin-left:6px}
+.tk .copy .ic{width:15px;height:15px}
+.tk .att{display:flex;gap:12px;align-items:center;margin-top:12px}
+.tk .att img{width:84px;height:84px;object-fit:cover;border-radius:12px;border:1px solid var(--line);background:#fff}
+.tk .noimg{width:84px;height:84px;border-radius:12px;border:1px dashed var(--line);display:grid;place-items:center;color:var(--mute);font-size:12px;text-align:center}
+.empty{border:2px dashed var(--line);border-radius:20px;padding:22px;text-align:center;color:var(--mute);margin-bottom:12px}
+.sheet{position:fixed;inset:0;z-index:100;background:var(--bg);display:flex;flex-direction:column;max-width:var(--maxw);margin:0 auto}
+.sheet .bar{display:flex;gap:8px;align-items:center;padding:calc(10px + env(safe-area-inset-top)) 12px 10px;border-bottom:1px solid var(--line)}
+.sheet .bar input{flex:1;border-radius:99px;padding-left:16px}
+.sheet .bd{flex:1;overflow:auto;padding:14px 14px 30px}
+.sheet h4{margin:14px 0 8px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.res{display:block;width:100%;text-align:left;border:1px solid var(--line);background:var(--card);border-radius:16px;padding:12px 14px;margin-bottom:8px}
+.res b{display:block}.res small{color:var(--mute);display:block;margin-top:2px}.res .crumb{font-size:12px;font-weight:700;color:var(--vio);letter-spacing:.04em;text-transform:uppercase}
+mark{background:var(--pinks);color:inherit;border-radius:4px;padding:0 2px}
+.viewer{position:fixed;inset:0;z-index:120;background:#fff;color:#111;display:flex;flex-direction:column;align-items:center;padding:calc(12px + env(safe-area-inset-top)) 12px 16px}
+.viewer img{max-width:100%;max-height:calc(100vh - 150px);object-fit:contain;flex:1}
+.viewer .hint{font-size:13px;color:#555;margin:6px 0 10px;text-align:center}
+.swatch{display:flex;height:10px;border-radius:99px;overflow:hidden;margin:2px 0 10px}.swatch i{flex:1}
+.legend{display:grid;gap:8px}.legend div{display:flex;gap:10px;align-items:flex-start;font-size:14px}
+details.card summary{cursor:pointer;font-weight:700;min-height:32px;display:flex;align-items:center}
+details.card[open] summary{margin-bottom:8px}
+details.card ul{font-size:14px}
+.foot{text-align:center;padding:10px 6px 0}.foot b{display:block;font:600 16px/1.4 Fraunces,Georgia,serif;color:var(--ink);margin-bottom:4px}
+.sec-t{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:2px 2px 10px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11 12 4l9 7"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-5h4v5"/></symbol>
+<symbol id="i-list" viewBox="0 0 24 24"><path d="M10 6h10M10 12h10M10 18h10"/><path d="m3.5 6 1.5 1.5L7.5 5M3.5 12l1.5 1.5 2.5-2.5M3.5 18l1.5 1.5 2.5-2.5"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M8 7h7"/></symbol>
+<symbol id="i-ticket" viewBox="0 0 24 24"><path d="M4 6h16v4a2 2 0 0 0 0 4v4H4v-4a2 2 0 0 0 0-4z"/><path d="M14 6v2M14 11v2M14 16v2"/></symbol>
+<symbol id="i-shirt" viewBox="0 0 24 24"><path d="M8.5 4 4 7l2 4 2-1v10h8V10l2 1 2-4-4.5-3a3.5 3.5 0 0 1-7 0z"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol>
+<symbol id="i-bulb" viewBox="0 0 24 24"><circle cx="12" cy="8" r="5"/><path d="M10 14.5V17h4v-2.5M10.5 20h3M12 17v3"/></symbol>
+<symbol id="i-bag" viewBox="0 0 24 24"><path d="M5.5 8h13l-1 12h-11z"/><path d="M9 8a3 3 0 0 1 6 0"/></symbol>
+<symbol id="i-store" viewBox="0 0 24 24"><path d="M4 9 5.5 4h13L20 9"/><path d="M4 9a2.7 2.7 0 0 0 5.3 0 2.7 2.7 0 0 0 5.4 0A2.7 2.7 0 0 0 20 9"/><path d="M5 11.5V20h14v-8.5M10 20v-5h4v5"/></symbol>
+<symbol id="i-train" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 10h14M8.5 21l2-4M15.5 21l-2-4"/><path d="M9 13.5h.01M15 13.5h.01"/></symbol>
+<symbol id="i-back" viewBox="0 0 24 24"><path d="M9 7 4 12l5 5"/><path d="M4 12h10a6 6 0 0 1 6 6v1"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+<symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 18a4.5 4.5 0 0 1-.6-9A6 6 0 0 1 18 9.5a4.3 4.3 0 0 1-.5 8.5z"/></symbol>
+<symbol id="i-chev" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11.5" height="11.5" rx="2"/><path d="M15.5 8.5V4H4v11.5h4.5"/></symbol>
+<symbol id="i-ext" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5H5V6h5"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.5v.01"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+<symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8h3l1.5-2.5h7L17 8h3v11H4z"/><circle cx="12" cy="13.5" r="3.5"/></symbol>
+</svg>
+
+<div class="app">
+<header class="top">
+  <div class="brand"><i>JKT</i><span>ARMYVERSE<small>Jakarta Concert Edition</small></span></div>
+  <span class="net" id="net" hidden>Offline · saved copy</span>
+  <button class="iconbtn" id="openSearch" aria-label="Search the kit"><svg class="ic"><use href="#i-search"/></svg></button>
+</header>
+<p class="warnbar" id="storeWarn" hidden><svg class="ic" style="width:20px;height:20px"><use href="#i-info"/></svg><span>This browser isn't letting the kit save anything (private mode or storage blocked). Ticks and tickets will be lost when you close it.</span></p>
+
+<main>
+<!-- ================= HOME ================= -->
+<section class="view" id="v-home" data-view="home">
+  <div class="hero">
+    <div class="eye">BTS WORLD TOUR 'ARIRANG' · JAKARTA</div>
+    <h1 id="tkTitle">Day 1 · Sat 26 Dec</h1>
+    <p>Gelora Bung Karno (GBK) Main Stadium, Senayan · show 19:00 WIB</p>
+    <div class="seg" id="daySeg" role="group" aria-label="Choose your show day">
+      <button data-d="26" aria-pressed="true">Day 1<small>Sat 26 Dec</small></button>
+      <button data-d="27" aria-pressed="false">Day 2<small>Sun 27 Dec</small></button>
+      <button data-d="29" aria-pressed="false">Day 3<small>Tue 29 Dec</small></button>
+    </div>
+    <div id="cd" class="cd" role="timer" aria-live="off"></div>
+    <div class="next" id="nextUp"></div>
+  </div>
+
+  <button class="searchfake" id="fakeSearch"><svg class="ic"><use href="#i-search"/></svg><span>Search merch, MRT, lightstick…</span></button>
+  <div class="chips" id="homeChips" aria-label="Popular searches"></div>
+
+  <div class="card" id="c-now" data-s="Do this now" data-kw="today now next steps">
+    <h3 id="nowT">Do this now</h3>
+    <div id="nowBody"></div>
+  </div>
+
+  <div class="tiles" aria-label="Top features">
+    <button class="tile" data-go="checklist"><svg class="ic"><use href="#i-list"/></svg><b>Checklist</b><small>All 3 show days</small></button>
+    <button class="tile" data-go="guide/ls"><svg class="ic"><use href="#i-bulb"/></svg><b>Lightstick</b><small>Packing and flying</small></button>
+    <button class="tile" data-go="guide/merch"><svg class="ic"><use href="#i-store"/></svg><b>Merch</b><small>Booths, pickup, pop-up</small></button>
+    <button class="tile" data-go="guide/there"><svg class="ic"><use href="#i-train"/></svg><b>Get there</b><small>MRT, bus, Grab</small></button>
+    <button class="tile" data-go="guide/bag"><svg class="ic"><use href="#i-bag"/></svg><b>What to carry</b><small>Allowed and banned</small></button>
+    <button class="tile" data-go="guide/back"><svg class="ic"><use href="#i-back"/></svg><b>Get home</b><small>Save time after</small></button>
+    <button class="tile" data-go="ticket"><svg class="ic"><use href="#i-ticket"/></svg><b>My tickets</b><small>Save number + photo</small></button>
+    <button class="tile" data-go="outfit"><svg class="ic"><use href="#i-shirt"/></svg><b>Outfit inspo</b><small>Looks for Jakarta weather</small></button>
+  </div>
+
+  <div class="card" id="c-times" data-s="Show-day timings" data-kw="time gate open door doors showtime start 11:00 16:30 19:00 army zone schedule rundown">
+    <h3>Show-day timings <span class="pill p-rep">Reported</span></h3>
+    <ul class="tl" id="tl"></ul>
+    <p class="small" id="tzNote"></p>
+    <p class="src">Rundown shared by promoter iMe Indonesia (@ime_indonesia) and reported by Metro TV and Medcom on 21 Dec. Same on all 3 days. Re-check the post for changes.</p>
+  </div>
+
+  <div class="card" id="c-legend" data-s="How to read the tags" data-kw="official reported tip check verify label legend source">
+    <h3>How to read the tags</h3>
+    <p class="small">Nothing here is an official BTS or promoter app. Each tip says where it comes from, so you know how much to trust it.</p>
+    <div class="legend">
+      <div><span class="pill p-off">Official</span><span>Read directly on Weverse or a government or regulator page.</span></div>
+      <div><span class="pill p-rep">Reported</span><span>News articles quoting the promoter (iMe Indonesia). Check their Instagram if it matters.</span></div>
+      <div><span class="pill p-tip">Tip</span><span>General fan advice and common sense, not a rule.</span></div>
+      <div><span class="pill p-chk">Check</span><span>I couldn't confirm this. Verify before you rely on it.</span></div>
+    </div>
+    <p class="small" style="margin-top:10px">Last checked: 24 Dec 2026.</p>
+  </div>
+
+  <div class="card" id="c-install" data-s="Install on your phone" data-kw="install add to home screen app offline pwa iphone android">
+    <h3>Install on your phone</h3>
+    <ul class="ul small" style="color:var(--ink);font-size:15px">
+      <li><b>iPhone (Safari):</b> Share → Add to Home Screen.</li>
+      <li><b>Android (Chrome):</b> ⋮ menu → Install app.</li>
+    </ul>
+    <p class="small">Once installed it works offline, handy in a packed stadium with weak signal.</p>
+    <div class="row"><button class="btn pri" id="installBtn" hidden>Install app</button></div>
+  </div>
+
+  <details class="card" id="c-sources" data-s="Sources" data-kw="sources links references weverse imes tiket.com">
+    <summary>Sources and links</summary>
+    <ul class="ul">
+      <li><a href="https://weverse.io/bts/notice/42011" target="_blank" rel="noopener">Weverse notice: Jakarta merch and booths</a></li>
+      <li><a href="https://weverse.io/bts/notice/41456" target="_blank" rel="noopener">Weverse notice: Jakarta pop-up</a></li>
+      <li><a href="https://www.metrotvnews.com/read/NxGCX5xy-rundown-konser-bts-di-jakarta-ini-jadwal-lengkapnya" target="_blank" rel="noopener">Metro TV: show-day rundown</a></li>
+      <li><a href="https://www.medcom.id/hiburan/konserphoria/VNn7Eq2b-rundown-konser-bts-di-gbk-jakarta-2026-cek-jadwal-open-gate-hingga-sound-check" target="_blank" rel="noopener">Medcom: rundown and sound check</a></li>
+      <li><a href="https://www.metrotvnews.com/read/b2lCXrxD-jadwal-dan-lokasi-penukaran-tiket-konser-bts-di-jakarta-serta-syarat-diwakilkan" target="_blank" rel="noopener">Metro TV: ticket exchange and proxy rules</a></li>
+      <li><a href="https://www.popbela.com/lifestyle/news/jadwal-penukaran-tiket-konser-bts-jakarta-2026-n3v01-00-fzpls-tr4hsm/amp" target="_blank" rel="noopener">Popbela: exchange schedule</a></li>
+      <li><a href="https://www.detik.com/pop/korean-wave/d-8807814/penukaran-tiket-konser-arirang-bts-di-jakarta-ramai-lancar/amp" target="_blank" rel="noopener">Detik: exchange queue times</a></li>
+      <li><a href="https://www.rctiplus.com/news/detail/sindonews/5542296/army-zone-konser-bts-jakarta-dibuka-26-29-desember-2026--ini-syarat-dan-cara-ambil-special-gift" target="_blank" rel="noopener">RCTI+: ARMY Zone</a></li>
+      <li><a href="https://www.rctiplus.com/news/detail/seleb/5539727/bts-pop-up--arirang-di-jakarta-diserbu-army--pengunjung-harus-reservasi" target="_blank" rel="noopener">RCTI+: pop-up reservations</a></li>
+      <li><a href="https://www.indonesia.travel/id-en/events/event-detail/bts-world-tour-2026" target="_blank" rel="noopener">Indonesia Travel: Tiket.com is the official ticketing partner</a></li>
+      <li><a href="https://www.tsa.gov/travel/security-screening/whatcanibring/items/dry-batteries-aa-aaa-c-and-d" target="_blank" rel="noopener">TSA: AA/AAA batteries</a> · <a href="https://www.faa.gov/newsroom/lithium-batteries-baggage" target="_blank" rel="noopener">FAA: lithium batteries</a></li>
+      <li><a href="https://www.bmkg.go.id/cuaca/potensi-hujan-sepekan/prakiraan-cuaca-indonesia-sepekan-periode-22-28-desember-2026-rayakan-nataru-dengan-aman-dan-nyaman-tetap-waspada-terhadap-potensi-cuaca-ekstrem" target="_blank" rel="noopener">BMKG: weekly weather outlook 22–28 Dec</a></li>
+      <li><a href="https://www.popbela.com/fashion/style-trends/ide-outfit-konser-bts-2026-jakarta-n3v01-00-3hqh1-wjhpwc" target="_blank" rel="noopener">Popbela: Jakarta outfit ideas</a> · <a href="https://www.koreajoongangdaily.com/entertainment/army-dresses-hanbokchic-seoul-shops-turn-purple-for-bts-comeback/12598364" target="_blank" rel="noopener">Korea JoongAng Daily: hanbok-chic</a></li>
+    </ul>
+  </details>
+
+  <footer class="small foot"><b>Made with 💜 by Munmun from India 🇮🇳</b>© 2026 Munmun · ARMYVERSE – Jakarta Concert Edition. Fan-made for ARMY. Unofficial and not linked to BTS, HYBE, BIGHIT MUSIC, iMe Indonesia, Tiket.com or Weverse.</footer>
+</section>
+
+<!-- ================= CHECKLIST ================= -->
+<section class="view" id="v-checklist" data-view="checklist" hidden>
+  <h2>Concert checklist</h2>
+  <p class="lead">Pick your show day. Ticks save on this phone, separately for each day.</p>
+  <div class="seg light" id="daySeg2" role="group" aria-label="Choose your show day" style="margin-top:0">
+    <button data-d="26" aria-pressed="true">Day 1<small>Sat 26 Dec</small></button>
+    <button data-d="27" aria-pressed="false">Day 2<small>Sun 27 Dec</small></button>
+    <button data-d="29" aria-pressed="false">Day 3<small>Tue 29 Dec</small></button>
+  </div>
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:baseline"><b id="progT">0 of 0 done</b><button class="btn sm" id="resetCl">Reset this day</button></div>
+    <div class="prog"><i id="progB"></i></div>
+  </div>
+  <div id="clBody"></div>
+</section>
+
+<!-- ================= GUIDE ================= -->
+<section class="view" id="v-guide" data-view="guide" hidden>
+  <h2>Guide</h2>
+  <div class="chips" id="guideChips" role="tablist" aria-label="Guide topics">
+    <button role="tab" data-sub="ls">Lightstick</button>
+    <button role="tab" data-sub="bag">What to carry</button>
+    <button role="tab" data-sub="merch">Merch</button>
+    <button role="tab" data-sub="there">Get there</button>
+    <button role="tab" data-sub="back">Get home</button>
+    <button role="tab" data-sub="cam">Camera tips</button>
+  </div>
+
+  <!-- LIGHTSTICK -->
+  <div class="sub" id="s-ls" data-sub="ls">
+    <div class="card" id="c-ls-fly" data-s="Flying with your lightstick" data-kw="lightstick army bomb plane flight fly airport cabin checked baggage battery batteries luggage security power bank lithium alkaline aaa">
+      <h3>Flying with your lightstick <span class="pill p-off">Official</span></h3>
+      <ul class="chk">
+        <li><b>Spare batteries and power bank: cabin bag.</b> Spare lithium batteries and power banks are not allowed in checked bags. Put every spare battery in your cabin bag so you never have to think about it.</li>
+        <li><b>AAA alkaline batteries:</b> US TSA allows them in both cabin and checked bags.</li>
+        <li><b>The lightstick itself:</b> fine in your cabin bag or your checked bag.</li>
+      </ul>
+      <div class="note info"><b>Tip:</b> carry it in the cabin so the orb doesn't get crushed, and take the batteries out (or switch it fully off) so it can't light up or connect by itself in your bag.</div>
+      <div class="note"><b>Check:</b> airlines and countries can be stricter than the US rules. Read your airline's baggage page before you fly home too.</div>
+      <p class="src">Sources: <a href="https://www.tsa.gov/travel/security-screening/whatcanibring/items/dry-batteries-aa-aaa-c-and-d" target="_blank" rel="noopener">TSA dry batteries</a>, <a href="https://www.faa.gov/newsroom/lithium-batteries-baggage" target="_blank" rel="noopener">FAA lithium batteries</a>. The cabin-or-checked call for the lightstick itself is common practice, not a published rule.</p>
+    </div>
+    <div class="card" id="c-ls-bat" data-s="Lightstick batteries and Ver.4 wireless" data-kw="lightstick ver.4 ver 4 version 3 se wireless bluetooth sync batteries aaa alkaline spare dim indomaret alfamart">
+      <h3>Batteries and the show <span class="pill p-rep">Reported</span></h3>
+      <ul class="chk">
+        <li>The official lightstick takes <b>3 AAA alkaline</b> batteries. Put in fresh ones the night before.</li>
+        <li><b>Ver.4</b> supports wireless control and lights up on its own at the show. <b>Ver.3 and SE</b> don't support wireless control.</li>
+        <li>Weak batteries make the light dim or stop it syncing with the show. Pack <b>two spare sets</b> in your cabin bag.</li>
+        <li>The promoter's allowed list includes the official lightstick <b>with spare batteries</b>.</li>
+      </ul>
+      <div class="note info"><b>Tip:</b> if you run short in Jakarta, Indomaret and Alfamart convenience stores are everywhere. Don't count on stocks near the stadium on show day.</div>
+      <p class="src">Reported from Weverse/fan guides and iMe's allowed list. Check your lightstick's manual for your version.</p>
+    </div>
+    <div class="card" id="c-ls-pair" data-s="How to pair your lightstick (Ver.4)" data-kw="pair pairing connect bluetooth ver.4 ver 4 version 4 concert mode seat firmware update app sync wireless booth">
+      <h3>How to pair your lightstick <span class="pill p-rep">Reported</span></h3>
+      <p>The lightstick for this tour is <b>Ver.4</b>. Pairing links it to your seat so it lights up with the stage.</p>
+      <ol class="stp">
+        <li>Install the <b>BTS Official Light Stick Ver.4</b> app and turn on your phone's Bluetooth.</li>
+        <li><b>Update the firmware first</b> (menu at the top right of the app). Do this at home, not at the stadium.</li>
+        <li>With the lightstick <b>off</b>, hold the buttons on the handle together for 2 seconds to enter Bluetooth mode, then connect in the app.</li>
+        <li>Open <b>Concert Mode</b>, enter your ticket and seat details, then pair.</li>
+      </ol>
+      <div class="note info"><b>Tip:</b> a firmware update can make the first Bluetooth attempt fail on iPhone. Just try connecting again. Official notices say a pairing booth is run at the venue for people who can't enter seat details, so fix it early and don't leave it to show day.</div>
+      <div class="note"><b>Check:</b> the pairing booth and the Concert Mode opening time were announced for other cities. I couldn't confirm them for Jakarta, so watch Weverse and @ime_indonesia. Ver.3 and SE can't be paired for wireless effects.</div>
+      <p class="src">Sources: <a href="https://apps.apple.com/us/app/-/id6756034037" target="_blank" rel="noopener">Ver.4 app (App Store)</a>, <a href="https://weverse.io/bts/notice/36536" target="_blank" rel="noopener">Weverse firmware notice</a>, <a href="https://weverse.io/bts/notice/36460" target="_blank" rel="noopener">Weverse pairing booth note (Busan)</a></p>
+    </div>
+    <div class="card" id="c-ls-none" data-s="No lightstick? You can still go" data-kw="no lightstick without army bomb forgot don't have need buy can i attend still enter allowed required">
+      <h3>No lightstick? You can still go <span class="pill p-tip">Tip</span></h3>
+      <p><b>Yes, you can attend without an ARMY Bomb. Don't fret.</b> Your ticket and wristband are what get you in. The lightstick only adds the synced stage lights, and everything else about the show is the same. Sing, scream, enjoy.</p>
+    </div>
+    <div class="card" id="c-ls-venue" data-s="Lightstick at the venue" data-kw="lightstick venue gate fan made unofficial lights glow banner">
+      <h3>At the venue <span class="pill p-chk">Check</span></h3>
+      <p>Only the <b>official</b> lightstick is named on the allowed list. Anything else that lights up or waves (fan-made sticks, big banners, flags) may be refused: banners and fans bigger than A3 are on the banned list.</p>
+      <p class="small">I couldn't find a published rule about unofficial lightsticks. If you plan to bring one, check @ime_indonesia first.</p>
+    </div>
+  </div>
+
+  <!-- BAG -->
+  <div class="sub" id="s-bag" data-sub="bag" hidden>
+    <div class="card" id="c-bag-yes" data-s="What to put in your BTS bag" data-kw="bag allowed bring carry pack phone power bank wallet id passport cash lightstick mask tissue sanitizer sunscreen deodorant raincoat fan first aid photocard">
+      <h3>Pack this <span class="pill p-rep">Reported</span></h3>
+      <ul class="chk">
+        <li>Phone and a <b>power bank</b></li>
+        <li>Spare memory card or USB</li>
+        <li>Your <b>ticket or wristband</b> and your <b>ID</b></li>
+        <li>Wallet with some <b>cash</b></li>
+        <li>BTS Official Light Stick <b>with spare batteries</b></li>
+        <li>Mask, wet tissues, hand sanitiser, sunscreen, deodorant</li>
+      </ul>
+      <p class="small" style="margin-top:10px"><b>Nice extras</b> (suggested by Popbela): photocard holder, small portable fan, personal first-aid kit, raincoat, travel-size makeup.</p>
+      <p class="src">Allowed list from iMe Indonesia's "show essentials" post, as reported by Indonesian media. Original: @ime_indonesia on Instagram.</p>
+    </div>
+    <div class="card" id="c-bag-no" data-s="What not to bring: banned items" data-kw="banned prohibited not allowed umbrella food drink drone selfie stick tripod gimbal tablet ipad laser flashlight vape cigarette lighter banner flag a3 uchiwa costume pets weapon alcohol drugs large bag suitcase noisy">
+      <h3>Leave these at the hotel <span class="pill p-rep">Reported</span></h3>
+      <ul class="nox">
+        <li>Outside <b>food and drinks</b></li>
+        <li><b>Large bags</b> and suitcases</li>
+        <li><b>Umbrellas</b> and other long objects (bring a poncho)</li>
+        <li>Drones, flashlights, lasers</li>
+        <li>Selfie sticks, tripods, gimbals</li>
+        <li>Tablets and iPads</li>
+        <li>Weapons and sharp objects</li>
+        <li>Alcohol, drugs, cigarettes, vapes, lighters, anything flammable</li>
+        <li>Noisy devices</li>
+        <li>Banners, flags or fans <b>bigger than A3</b>; oversized costumes that block the view</li>
+        <li>Pets</li>
+      </ul>
+      <div class="note" id="c-bag-cam"><b>Check: cameras and filming.</b> Pro cameras (DSLR, mirrorless, GoPro) are reported as banned. Reports disagree on whether filming or livestreaming on your phone is banned or just discouraged, and violators can be asked to delete footage. Assume it's restricted and follow staff.</div>
+      <p class="src">Reported by Indonesian media quoting iMe Indonesia. Original: @ime_indonesia.</p>
+    </div>
+    <div class="card" id="c-bag-size" data-s="Bag size, lockers and power bank limits" data-kw="bag size cm locker storage cloakroom backpack power bank powerbank capacity mah 20000 limit allowed clear bag">
+      <h3>Bag size, lockers and power bank <span class="pill p-chk">Check</span></h3>
+      <p>I couldn't find a published bag size in centimetres or a locker or cloakroom.</p>
+      <p><b>Power bank:</b> iMe's carry list includes a power bank but I couldn't find a capacity limit in the official rules. Power banks up to <b>20,000 mAh</b> have been allowed at earlier concerts, so stay at or under that. Skip anything bigger, and for flights it has to be in your cabin bag.</p>
+      <div class="note info"><b>Tip:</b> bring a small crossbody or small backpack you can open fully at the check. Skip anything hard-sided or bulky. Leave valuables you don't need at the hotel, since you may not be able to store a bag near the stadium.</div>
+    </div>
+  </div>
+
+  <!-- MERCH -->
+  <div class="sub" id="s-merch" data-sub="merch" hidden>
+    <div class="card" id="c-merch-site" data-s="On-site official merch booths at GBK" data-kw="merch merchandise booth gbk madya stadium ring road official vip priority lane sold out bag payment">
+      <h3>On-site booths at GBK <span class="pill p-off">Official</span></h3>
+      <ul class="chk">
+        <li><b>Main merchandise booth</b> (Madya Stadium)</li>
+        <li><b>Dedicated VIP booth</b> (Madya Stadium). VIP ticket holders also get a priority lane.</li>
+        <li><b>Satellite booths</b> along the GBK Main Stadium ring road</li>
+      </ul>
+      <p>The promoter's rundown has the booths opening at <b>11:00</b> on all three days. Items can sell out early, and Weverse says sales may pause during the show.</p>
+      <div class="note"><b>Check:</b> the Weverse notice also lists an evening closing time (it reads as 10 PM) and accepted payment methods. Confirm both on the notice before you queue.</div>
+      <p class="src"><a href="https://weverse.io/bts/notice/42011" target="_blank" rel="noopener">Weverse notice 42011</a> (locations, sell-out and pause notes). Opening time from the iMe rundown.</p>
+    </div>
+    <div class="card" id="c-merch-pick" data-s="Weverse Shop PICKUP: buy online, collect at GBK" data-kw="weverse shop pickup reserve qr code order history collect online buy bts global">
+      <h3>Weverse Shop PICKUP <span class="pill p-off">Official</span></h3>
+      <ol class="stp">
+        <li>Weverse → Shop icon → <b>BTS (GLOBAL)</b> → <b>PICKUP</b> category.</li>
+        <li>Choose your item. <b>Before paying</b>, tap <b>Reserve PICKUP</b> and pick a collection time.</li>
+        <li>Pay. Then open <b>More → Shop order history</b> for your <b>QR code</b>.</li>
+        <li>At your chosen time, show the QR to staff at the pickup booth.</li>
+      </ol>
+      <p><b>Sales window:</b> 24–29 Dec, 11:00–18:00 local time. PICKUP orders are reservations that you collect in Jakarta, so refund and exchange rules differ from normal Weverse orders.</p>
+      <p class="small">The pickup booth's exact spot is in the notice, so read it before you go.</p>
+      <p class="src"><a href="https://weverse.io/bts/notice/42011" target="_blank" rel="noopener">Weverse notice 42011</a></p>
+    </div>
+    <div class="card" id="c-merch-az" data-s="ARMY Zone and special gift set" data-kw="army zone gift set special madya stadium b court laminate lanyard poster">
+      <h3>ARMY Zone <span class="pill p-rep">Reported</span></h3>
+      <p>Madya Stadium <b>B Court</b>, GBK, open on all three show days from 11:00 to 17:00. Ticket holders can collect a <b>special gift set</b> with some requirements to meet. Read them before you queue.</p>
+      <p class="small">Wristband-exchange benefits (VIP laminate and lanyard, poster, gift) are handled at the Basketball Hall. See the Ticket tab.</p>
+      <p class="src"><a href="https://www.rctiplus.com/news/detail/sindonews/5542296/army-zone-konser-bts-jakarta-dibuka-26-29-desember-2026--ini-syarat-dan-cara-ambil-special-gift" target="_blank" rel="noopener">RCTI+, 21 Dec</a> (quoting a Weverse announcement)</p>
+    </div>
+    <div class="card" id="c-merch-free" data-s="Freebies: when to arrive and can you take them in" data-kw="freebies freebie fan gift photocard swap trade exchange arrive early inside allowed pc holder sticker">
+      <h3>Freebies and fan swaps <span class="pill p-tip">Tip</span></h3>
+      <ul class="chk">
+        <li><b>Arrive 2–3 hours early</b> and do your freebie exchanges before the concert, not after you're inside.</li>
+        <li><b>Taking them inside:</b> there is no specific rule about freebies. Small items like photocards, stickers and badges are fine to carry. A photocard holder is even on one media list of optional things to bring.</li>
+        <li>Keep it small and flat so it clears the bag check. Food or drink as freebies won't get in, since outside food and drink is banned.</li>
+      </ul>
+      <div class="note"><b>Check:</b> the 2–3 hour advice is a fan tip, not an official rule. Swapping is between fans, so be polite and watch for scalpers.</div>
+      <p class="src"><a href="https://www.popbela.com/career/inspiration/barang-yang-wajib-dibawa-saat-konser-bts-n3v01-00-fzpls-zr657m" target="_blank" rel="noopener">Popbela</a> (iMe's carry list, optional items)</p>
+    </div>
+    <div class="card" id="c-merch-pop" data-s="BTS POP-UP ARIRANG IN JAKARTA at Plaza Indonesia" data-kw="pop-up popup pop up plaza indonesia warehouse thamrin reservation reserve store">
+      <h3>BTS POP-UP: ARIRANG IN JAKARTA <span class="pill p-off">Official</span></h3>
+      <dl class="kv">
+        <dt>Where</dt><dd>Plaza Indonesia, 5F, The Warehouse, Jl. M.H. Thamrin 28–30</dd>
+        <dt>When</dt><dd>Daily, 10:00–22:00 WIB, until 3 Jan 2027</dd>
+        <dt>Entry</dt><dd>Reservation reported as required</dd>
+      </dl>
+      <div class="row"><a class="btn sm" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Plaza+Indonesia+Jakarta">Open in Maps</a><a class="btn sm" target="_blank" rel="noopener" href="https://weverse.io/bts/notice/41456">Weverse notice</a></div>
+      <p class="src">Hours and address from Weverse notice 41456. The reservation rule is from <a href="https://www.rctiplus.com/news/detail/seleb/5539727/bts-pop-up--arirang-di-jakarta-diserbu-army--pengunjung-harus-reservasi" target="_blank" rel="noopener">RCTI+</a>, so confirm how to book on the notice.</p>
+    </div>
+    <div class="card" id="c-merch-tips" data-s="Merch tips: shopping bags, scalpers" data-kw="merch tips scalper resale fake shopping bag carry tote">
+      <h3>Merch tips <span class="pill p-tip">Tip</span></h3>
+      <ul class="ul">
+        <li>Weverse says <b>no separate shopping bags</b> are given on site. Bring a foldable tote that fits your bag rules.</li>
+        <li>Buy only from official booths, Weverse and official channels. Resellers are a fake-and-scam risk.</li>
+        <li>Pre-order with PICKUP to skip the longest queues, and pick a time that isn't the hour before doors.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- GET THERE -->
+  <div class="sub" id="s-there" data-sub="there" hidden>
+    <div class="card" id="c-there-mrt" data-s="MRT to GBK: Istora Mandiri and Senayan Mastercard" data-kw="mrt train station istora mandiri senayan mastercard gate 5 gate 7 fx sudirman urban forest metro">
+      <h3>MRT (best option) <span class="pill p-rep">Reported</span></h3>
+      <dl class="kv">
+        <dt>Istora Mandiri</dt><dd>near Gate 5 / fX Sudirman side</dd>
+        <dt>Senayan Mastercard</dt><dd>near Gate 7 / GBK Urban Forest side</dd>
+      </dl>
+      <p style="margin-top:10px">Both are on the Jakarta MRT north–south line. If one is jammed, the other is a short walk away.</p>
+      <div class="row"><a class="btn sm" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Istora+Mandiri+MRT+Station+Jakarta">Istora Mandiri</a><a class="btn sm" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Senayan+Mastercard+MRT+Station+Jakarta">Senayan Mastercard</a></div>
+      <p class="src">Reported by Indonesian media (Popmama, Popbela) from the Jakarta transport plan.</p>
+    </div>
+    <div class="card" id="c-there-bus" data-s="Transjakarta bus halts near GBK" data-kw="transjakarta bus halte stop senayan bank jakarta gerbang pemuda polda metro jaya gate 8 jicc">
+      <h3>Transjakarta bus <span class="pill p-rep">Reported</span></h3>
+      <dl class="kv">
+        <dt>Senayan Bank Jakarta</dt><dd>near Gate 5</dd>
+        <dt>Polda Metro Jaya</dt><dd>near Gate 7</dd>
+        <dt>Gerbang Pemuda</dt><dd>near Gate 8 / JICC</dd>
+      </dl>
+      <div class="row"><a class="btn sm" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Halte+Transjakarta+Senayan+Bank+Jakarta">Senayan Bank Jakarta</a><a class="btn sm" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Halte+Transjakarta+Gerbang+Pemuda">Gerbang Pemuda</a></div>
+    </div>
+    <div class="card" id="c-there-rail" data-s="KRL and LRT connections to GBK" data-kw="krl lrt palmerah sudirman bni city dukuh atas manggarai commuter line rail jabodebek bekasi bogor depok tangerang">
+      <h3>KRL and LRT <span class="pill p-rep">Reported</span></h3>
+      <p>Rail travellers are pointed to the <b>KRL</b> stations Palmerah, Sudirman and BNI City, <b>LRT Jabodebek</b> at Dukuh Atas BNI, and <b>LRT Jakarta</b> at Manggarai. From there you switch to the MRT or Transjakarta toward Senayan.</p>
+      <p class="small">Plan each switch in Google Maps before you leave. Transfers are the slow part after the show.</p>
+    </div>
+    <div class="card" id="c-there-grab" data-s="Grab and taxis to GBK, pickup shelter" data-kw="grab gojek taxi ojek ride hailing pickup shelter marshal drop off car park parking traffic">
+      <h3>Grab and taxis <span class="pill p-rep">Reported</span></h3>
+      <p>Grab is reported to run a <b>dedicated pickup shelter with marshals</b> at GBK, but I couldn't find where it is. Follow the signs on the day.</p>
+      <div class="note info"><b>Tip:</b> roads around Senayan clog hours before the show. Get dropped a few streets away and walk the last stretch. I couldn't find official parking or road-closure details, so check Google Maps traffic.</div>
+    </div>
+    <div class="card" id="c-there-gates" data-s="Which gate do I use?" data-kw="gate gates entrance seat which gate wristband basketball hall gate 2 gate 5 gate 10 ticket category cat">
+      <h3>Which gate? <span class="pill p-chk">Check</span></h3>
+      <p>Your <b>gate depends on your seat category</b>. I couldn't find a public gate-by-category map, so use the gate printed on your ticket or wristband, and look at the stadium signs and staff.</p>
+      <p class="small">Wristband exchange is separate: at the <b>Basketball Hall GBK</b>, reached through Gates 2, 5 or 10 (see the Ticket tab).</p>
+    </div>
+    <div class="card" id="c-there-abroad" data-s="Arriving from abroad: airport, SIM, Grab, cash" data-kw="airport soekarno hatta cgk international visitor foreign esim sim data passport rupiah idr cash grab arriving flight hotel">
+      <h3>Arriving from abroad <span class="pill p-tip">Tip</span></h3>
+      <ul class="ul">
+        <li>Carry your <b>original passport</b>. Foreign ticket holders show it when exchanging the e-voucher.</li>
+        <li>Install <b>Grab</b> and set up an eSIM or local SIM before the shows. You'll want data for maps and your QR codes.</li>
+        <li>Keep some <b>rupiah (IDR) cash</b>. Small stalls may not take cards.</li>
+        <li>Airport to Senayan can take 1–1.5 hours by car in light traffic, and much more near show time. Allow a buffer.</li>
+        <li>Stay within walking distance or one MRT ride of Senayan if you can.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- GET HOME -->
+  <div class="sub" id="s-back" data-sub="back" hidden>
+    <div class="card" id="c-back-hours" data-s="Extended MRT, LRT and Transjakarta hours after the show" data-kw="home back after show hours last train midnight extended mrt lrt transjakarta transjabodetabek bogor depok tangerang bekasi">
+      <h3>Transit runs late <span class="pill p-rep">Reported</span></h3>
+      <p>The Jakarta government announced that <b>MRT, LRT, Transjakarta and Transjabodetabek</b> will run longer on show nights, until the crowd has left, with special Transjabodetabek routes to <b>Bogor, Depok, Tangerang and Bekasi</b>.</p>
+      <div class="note"><b>Check:</b> I couldn't find the exact end times. The MRT normally stops around midnight. Check the MRT Jakarta and Transjakarta apps on the day.</div>
+    </div>
+    <div class="card" id="c-back-hacks" data-s="Hacks to get home faster after the concert" data-kw="hacks tips save time home back crowd exit leave early surge grab walk station meeting point live location rain">
+      <h3>Save-time hacks <span class="pill p-tip">Tip</span></h3>
+      <ol class="stp">
+        <li><b>Pick your route before the show</b> and screenshot it. Signal drops when tens of thousands of phones share a cell tower.</li>
+        <li><b>Have your fare ready.</b> Pre-load your transit card or e-money, so you aren't topping up in a crowd.</li>
+        <li><b>Use the other station.</b> If Senayan Mastercard looks packed, walk to Istora Mandiri (or the reverse). Same line.</li>
+        <li><b>Walk out before you book a ride.</b> Pickup right outside the stadium is slowest, and prices surge. Walk 10–15 minutes first, or use the Grab shelter.</li>
+        <li><b>Don't join the first wave.</b> Stay for the last song, then wait 15–20 minutes. Late transit hours mean you won't be stranded.</li>
+        <li><b>Set a meeting point</b> with your group and share live location, in case you lose each other.</li>
+        <li><b>Keep your phone above 30%</b> (power bank) so you can still book a ride or show a QR at the station.</li>
+        <li><b>Rain?</b> Poncho on before you leave the seats. Wet stations are slower.</li>
+      </ol>
+    </div>
+    <div class="card" id="c-back-stay" data-s="Staying near GBK: walk back" data-kw="hotel stay near walk back accommodation senayan sudirman scbd">
+      <h3>Smart stay <span class="pill p-tip">Tip</span></h3>
+      <p>The easiest "hack" is a hotel within walking distance of GBK or one MRT stop away. You skip the surge pricing and most of the queue.</p>
+    </div>
+  </div>
+
+  <!-- CAMERA TIPS -->
+  <div class="sub" id="s-cam" data-sub="cam" hidden>
+    <div class="card" id="c-cam-setup" data-s="iPhone camera settings to set up before the show" data-kw="iphone camera settings photo video record 4k 30 fps 60 fps format high efficiency storage space battery grid lens memories capture">
+      <h3>Set up your iPhone the day before <span class="pill p-tip">Tip</span></h3>
+      <ol class="stp">
+        <li><b>Free up space.</b> Roughly 170 MB a minute at 4K/30 and about 400 MB a minute at 4K/60 in the default format. Clear 10 GB or more.</li>
+        <li><b>Settings → Camera → Record Video:</b> choose <b>4K at 30 fps</b>. It stays steady under flashing stage lights. Use 60 fps only if you have space and want slow-motion-friendly clips.</li>
+        <li><b>Settings → Camera → Formats:</b> keep <b>High Efficiency</b> to save space. Pick <b>Most Compatible</b> only if you must share with older devices.</li>
+        <li><b>Settings → Camera:</b> switch <b>Grid</b> on to keep the stage level, and <b>Preserve Settings</b> on so it remembers your choices.</li>
+        <li><b>Wipe the lens</b> with a soft cloth. A smudge turns every spotlight into a blur.</li>
+        <li><b>Charge to 100%</b> and bring a power bank. Filming drains the battery fast.</li>
+      </ol>
+      <p class="src">General advice based on Apple's Camera settings. Menu names can differ a little by iOS version.</p>
+    </div>
+    <div class="card" id="c-cam-live" data-s="Capturing the concert: focus, exposure, night mode, zoom, burst" data-kw="iphone camera photo video focus exposure ae af lock sun slider night mode moon zoom burst flash stage lights led screen blur shaky steady clips memories moments">
+      <h3>In the stadium <span class="pill p-tip">Tip</span></h3>
+      <ul class="chk">
+        <li><b>Lock focus and exposure.</b> Tap and hold on the stage until "AE/AF LOCK" appears, then drag the little sun down a bit. Big LED screens and spotlights burn out otherwise.</li>
+        <li><b>Stay on 1x for most shots.</b> It's the sharpest lens in low light. Zoom with 2x or 3x on Pro models, and avoid long digital zoom, which gets grainy.</li>
+        <li><b>Turn Night mode off for moving performers.</b> Tap the moon icon in Photo mode, because its slower exposure blurs dancing.</li>
+        <li><b>Burst for photos.</b> Hold the shutter button (or slide it left) and pick the best frame later.</li>
+        <li><b>Shoot short clips</b> of 15 to 30 seconds, not one long take. It's easier to share, and a dropped phone doesn't lose the whole night.</li>
+        <li><b>No flash.</b> It's useless at stadium distance and bothers the people around you.</li>
+        <li><b>Hold with both hands</b>, elbows tucked in, and keep your phone low enough not to block anyone's view.</li>
+        <li><b>Film the ARMY ocean too.</b> A wide shot of the lightstick sea tells the story as much as the stage does.</li>
+      </ul>
+    </div>
+    <div class="card" id="c-cam-rules" data-s="Camera and filming rules at the concert" data-kw="camera filming photo video livestream rules banned allowed professional dslr gopro phone record delete footage staff">
+      <h3>Check the rules first <span class="pill p-chk">Check</span></h3>
+      <p>Pro cameras (DSLR, mirrorless, GoPro) are reported as banned. Reports disagree on whether filming or livestreaming on your phone is banned or only discouraged, and violators can be asked to delete footage. Follow staff on the day and don't livestream.</p>
+      <div class="note info"><b>Tip:</b> take a few clips, then put the phone down. The best memory is the one you watched live.</div>
+      <div class="row"><button class="btn sm" id="camRules">See the bag rules</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TICKET ================= -->
+<section class="view" id="v-ticket" data-view="ticket" hidden>
+  <h2>My tickets</h2>
+  <p class="lead">Save your ticket details and a photo or PDF of your e-voucher on this phone.</p>
+
+  <div class="card" id="c-tk-where" data-s="Where official tickets were sold: Tiket.com" data-kw="ticket tickets platform tiket.com tiketcom official sold ime indonesia jastip scalper resale scam weverse presale e-voucher platform">
+    <h3>Where tickets were sold <span class="pill p-off">Official</span></h3>
+    <p>The official ticketing partner is <b>Tiket.com</b>, with promoter <b>iMe Indonesia</b>. All three days are sold out. iMe warns against jastip, scalpers and "insider" sellers, so if someone sells you a ticket, make sure it's yours.</p>
+    <p class="small">The e-voucher you bought is exchanged for a wristband at the Basketball Hall GBK. Only the wristband gets you in.</p>
+    <p class="src"><a href="https://www.indonesia.travel/id-en/events/event-detail/bts-world-tour-2026" target="_blank" rel="noopener">Indonesia Travel event page</a></p>
+  </div>
+
+  <div class="card" id="c-tk-exch" data-s="Wristband exchange: dates, hours, what to bring, proxy" data-kw="wristband exchange e-voucher voucher basketball hall gate 2 gate 5 gate 10 queue proxy power of attorney materai passport ktp id order id dates hours benefits laminate lanyard poster sound check">
+    <h3>Exchange e-voucher → wristband <span class="pill p-rep">Reported</span></h3>
+    <p>Location: <b>Basketball Hall, GBK</b> (near Indonesia Arena and Hotel Mulia), via <b>Gate 2, 5 or 10</b>. Exchange for the day <b>you</b> bought.</p>
+    <dl class="kv" id="exTbl">
+      <dt>Day 1 (26 Dec)</dt><dd>21, 24 Dec 10:00–21:00 · 26 Dec 09:00–19:00</dd>
+      <dt>Day 2 (27 Dec)</dt><dd>22, 25 Dec 10:00–21:00 · 27 Dec 09:00–19:00</dd>
+      <dt>Day 3 (29 Dec)</dt><dd>23, 28 Dec · 29 Dec 09:00–19:00 <span class="pill p-chk">Hours on 23 and 28 Dec unconfirmed</span></dd>
+    </dl>
+    <h4 style="margin:14px 0 6px">Bring</h4>
+    <ul class="chk">
+      <li>Your e-voucher (printed or on your phone)</li>
+      <li>ID matching the voucher name: KTP, passport, driving licence or student ID. <b>Foreign visitors: original passport.</b></li>
+      <li>Up to <b>2 Order IDs</b> per exchange</li>
+    </ul>
+    <p class="small" style="margin-top:8px"><b>Someone else collecting for you?</b> They need your printed e-voucher, a signed power of attorney with an IDR 10,000 stamp, and a copy of your ID.</p>
+    <p class="small"><b>Benefits</b> claimable at the exchange: sound check, VIP laminate and lanyard, poster and gift, depending on your ticket.</p>
+    <div class="note info"><b>Tip:</b> exchange before show day. On 21 Dec the process took 1–2 hours per person, and show-day queues will be worse.</div>
+    <p class="src"><a href="https://www.metrotvnews.com/read/b2lCXrxD-jadwal-dan-lokasi-penukaran-tiket-konser-bts-di-jakarta-serta-syarat-diwakilkan" target="_blank" rel="noopener">Metro TV</a>, <a href="https://www.popbela.com/lifestyle/news/jadwal-penukaran-tiket-konser-bts-jakarta-2026-n3v01-00-fzpls-tr4hsm/amp" target="_blank" rel="noopener">Popbela</a>, <a href="https://www.detik.com/pop/korean-wave/d-8807814/penukaran-tiket-konser-arirang-bts-di-jakarta-ramai-lancar/amp" target="_blank" rel="noopener">Detik</a> quoting iMe Indonesia.</p>
+  </div>
+
+  <div class="sec-t"><h3 style="font-size:19px">Saved tickets</h3><span class="small" id="tkCount"></span></div>
+  <div id="tkList"></div>
+
+  <form class="card" id="tkForm" autocomplete="off" novalidate>
+    <h3 id="formT">Add a ticket</h3>
+    <label for="f-day">Show day</label>
+    <select id="f-day"><option value="26">Day 1 · Sat 26 Dec</option><option value="27">Day 2 · Sun 27 Dec</option><option value="29">Day 3 · Tue 29 Dec</option></select>
+    <label for="f-cat">Ticket category</label>
+    <input id="f-cat" placeholder="e.g. CAT 2, Platinum Tribune, VIP">
+    <label for="f-seat">Block / row / seat (if known)</label>
+    <input id="f-seat" placeholder="e.g. Tribune 21, Row 8, Seat 14">
+    <label for="f-order">Order ID</label>
+    <input id="f-order" placeholder="From your Tiket.com confirmation" autocapitalize="characters">
+    <label for="f-tno">Ticket / e-voucher number</label>
+    <input id="f-tno" placeholder="Number on the e-voucher" autocapitalize="characters">
+    <label for="f-name">Name on the ticket</label>
+    <input id="f-name" placeholder="Must match your ID">
+    <label for="f-file">Photo or PDF of the ticket <span class="small">(optional, up to 10 MB)</span></label>
+    <input id="f-file" type="file" accept="image/*,application/pdf" style="padding-top:10px">
+    <p class="small" id="fileNote"></p>
+    <p class="note" id="formMsg" hidden></p>
+    <div class="row"><button class="btn pri" type="submit" id="saveTk">Save ticket</button><button class="btn" type="button" id="cancelEdit" hidden>Cancel edit</button></div>
+    <p class="small" style="margin-top:12px">🔒 Saved only on this phone, never uploaded. If you clear your browser data or delete the app, it's gone, so keep the original e-voucher email too. Don't post your QR code or Order ID publicly.</p>
+  </form>
+</section>
+
+<!-- ================= OUTFIT ================= -->
+<section class="view" id="v-outfit" data-view="outfit" hidden>
+  <h2>Outfit inspo</h2>
+  <p class="lead">Looks that survive a hot, humid, possibly rainy Jakarta day in a stadium queue.</p>
+
+  <div class="card" id="c-wx" data-s="Jakarta weather in late December: rainy season" data-kw="weather rain rainy season temperature hot humid forecast bmkg poncho raincoat umbrella wet storm flood">
+    <h3><svg class="ic"><use href="#i-cloud"/></svg>Weather <span class="pill p-off">Official</span></h3>
+    <p>It's rainy season. BMKG's recent daily forecasts for Jakarta show <b>light to moderate rain with 25–31°C and high humidity</b>, and heavy-rain warnings were issued earlier this week. BMKG's weekly outlook for 22–28 Dec has medium-to-high rainfall across many regions.</p>
+    <div class="note"><b>Check:</b> I have no forecast yet for 26, 27 or 29 Dec specifically. Look at BMKG the evening before.</div>
+    <div class="note info"><b>Plan:</b> umbrellas are banned, so pack a light <b>poncho or raincoat</b> and a zip pouch for your phone. Don't count on cover in your section.</div>
+    <div class="row"><a class="btn sm" target="_blank" rel="noopener" href="https://www.bmkg.go.id/">BMKG forecast</a></div>
+  </div>
+
+  <div class="chips" id="vibeChips" role="group" aria-label="Filter looks">
+    <button data-v="all" class="on">All</button><button data-v="purple">Purple</button><button data-v="red">Red &amp; black</button><button data-v="hanbok">Hanbok-chic</button><button data-v="street">Street</button><button data-v="modest">Modest</button>
+  </div>
+
+  <div class="card look" data-v="purple" id="c-o-purple" data-s="Look: Borahae purple" data-kw="outfit purple borahae lilac violet dress tee sneakers look">
+    <div class="swatch" aria-hidden="true"><i style="background:#8b5cf6"></i><i style="background:#c4b5fd"></i><i style="background:#f5f3ff"></i><i style="background:#e9d5ff"></i></div>
+    <h3>Borahae purple <span class="pill p-tip">Tip</span></h3>
+    <p>The easiest crowd-pleaser. Purple has long stood for the bond between BTS and ARMY.</p>
+    <p class="small"><b>Pieces:</b> lilac or violet tee, shirt or light dress; white sneakers; one purple accessory.<br><b>Jakarta tweak:</b> pale lilac reflects the sun better than deep violet, and cotton or linen breathes in the humidity.</p>
+  </div>
+  <div class="card look" data-v="red" id="c-o-red" data-s="Look: ARIRANG red and black Y2K" data-kw="outfit red black y2k arirang cargo skirt sneakers belt look">
+    <div class="swatch" aria-hidden="true"><i style="background:#c8102e"></i><i style="background:#151111"></i><i style="background:#f3ecfb"></i><i style="background:#7a0b1c"></i></div>
+    <h3>ARIRANG red &amp; black (Y2K) <span class="pill p-tip">Tip</span></h3>
+    <p>Indonesian style media are pushing a red-and-black Y2K look for the Jakarta shows, in tune with the album's colours.</p>
+    <p class="small"><b>Pieces:</b> red top, black cargo pants or skirt, chunky sneakers, a belt or chain.<br><b>Watch out:</b> skip spiked or sharp jewellery (sharp objects are banned) and choose a fabric that dries fast.</p>
+  </div>
+  <div class="card look" data-v="hanbok" id="c-o-hanbok" data-s="Look: hanbok-chic" data-kw="outfit hanbok korean traditional jeogori skirt modern look costume">
+    <div class="swatch" aria-hidden="true"><i style="background:#7c3aed"></i><i style="background:#f9a8d4"></i><i style="background:#fef3c7"></i><i style="background:#312e81"></i></div>
+    <h3>Hanbok-chic <span class="pill p-tip">Tip</span></h3>
+    <p>ARMY in Seoul wore everyday hanbok in shades of purple for the ARIRANG comeback, a nod to the tour's roots in Korean heritage.</p>
+    <p class="small"><b>Pieces:</b> short jeogori-style top, A-line skirt or wide pants, flat shoes.<br><b>Jakarta tweak:</b> light cotton, a hem above the puddles, and nothing so voluminous that it blocks the view (oversized costumes are banned).</p>
+    <p class="src"><a href="https://www.koreajoongangdaily.com/entertainment/army-dresses-hanbokchic-seoul-shops-turn-purple-for-bts-comeback/12598364" target="_blank" rel="noopener">Korea JoongAng Daily</a></p>
+  </div>
+  <div class="card look" data-v="street" id="c-o-street" data-s="Look: member-inspired street and preppy" data-kw="outfit street streetwear preppy casual denim member rm cardigan cap look">
+    <div class="swatch" aria-hidden="true"><i style="background:#1e3a8a"></i><i style="background:#e5e7eb"></i><i style="background:#374151"></i><i style="background:#fde68a"></i></div>
+    <h3>Member-inspired street &amp; preppy <span class="pill p-tip">Tip</span></h3>
+    <p>Pick a member's off-duty style: preppy casual, denim on denim, or relaxed streetwear.</p>
+    <p class="small"><b>Pieces:</b> oversized tee, light overshirt or cardigan to tie round your waist, relaxed jeans or cargo shorts, cap against the sun.<br><b>Jakarta tweak:</b> go for shorts or lightweight denim, since heavy denim is hot and slow to dry.</p>
+    <p class="src"><a href="https://www.popbela.com/fashion/style-trends/inspirasi-outfit-konser-a-la-member-bts-n3v01-00-3hqh1-qvv2c5" target="_blank" rel="noopener">Popbela: member-inspired looks</a></p>
+  </div>
+  <div class="card look" data-v="modest" id="c-o-modest" data-s="Look: modest and hijab-friendly" data-kw="outfit modest hijab tunic wide pants red accent scarf look breathable">
+    <div class="swatch" aria-hidden="true"><i style="background:#c8102e"></i><i style="background:#f5f5f4"></i><i style="background:#a78bfa"></i><i style="background:#44403c"></i></div>
+    <h3>Modest &amp; hijab-friendly <span class="pill p-tip">Tip</span></h3>
+    <p>Stay stylish and covered with a splash of ARIRANG red.</p>
+    <p class="small"><b>Pieces:</b> long light tunic or shirt dress, wide pants, hijab in a breathable fabric, red scarf, bag or sneakers.<br><b>Tip:</b> choose quick-dry layers so a downpour doesn't leave you cold and clammy.</p>
+    <p class="src"><a href="https://www.popbela.com/fashion/style-trends/outfit-hijab-nonton-konser-bts-n3v01-00-3hqh1-jk2vtl" target="_blank" rel="noopener">Popbela: hijab outfits</a></p>
+  </div>
+
+  <div class="card" id="c-o-rules" data-s="Outfit rules and comfort checklist" data-kw="outfit rules comfort shoes standing costume banner a3 hat sunscreen layers poncho photocard crossbody">
+    <h3>Outfit rules of thumb <span class="pill p-tip">Tip</span></h3>
+    <ul class="chk">
+      <li><b>Comfortable shoes you've already broken in.</b> You'll queue, stand and walk a lot.</li>
+      <li>Quick-dry, breathable fabrics. Avoid heavy denim and full-black in noon sun.</li>
+      <li>Nothing oversized that blocks anyone's view, and nothing sharp or spiked.</li>
+      <li>Banners and fans <b>no bigger than A3</b>.</li>
+      <li>A small crossbody bag fits the bag rules best.</li>
+      <li>Sunscreen on before you queue, poncho in the bag.</li>
+      <li>A photocard holder is on the suggested extras list, so flex your bias.</li>
+    </ul>
+  </div>
+</section>
+</main>
+
+<nav class="tabbar" aria-label="Main">
+  <button data-tab="home" aria-current="page"><svg class="ic"><use href="#i-home"/></svg>Home</button>
+  <button data-tab="checklist"><svg class="ic"><use href="#i-list"/></svg>Checklist</button>
+  <button data-tab="guide"><svg class="ic"><use href="#i-book"/></svg>Guide</button>
+  <button data-tab="ticket"><svg class="ic"><use href="#i-ticket"/></svg>Tickets</button>
+  <button data-tab="outfit"><svg class="ic"><use href="#i-shirt"/></svg>Outfit</button>
+</nav>
+</div>
+
+<!-- search sheet -->
+<div class="sheet" id="searchSheet" role="dialog" aria-modal="true" aria-label="Search" hidden>
+  <div class="bar">
+    <input id="q" type="search" placeholder="Search: lightstick, MRT, umbrella…" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Search the kit">
+    <button class="btn sm" id="closeSearch">Cancel</button>
+  </div>
+  <div class="bd" id="qBody"></div>
+</div>
+
+<!-- ticket viewer -->
+<div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-label="Ticket" hidden>
+  <div class="hint">Turn your screen brightness up, then show this at the gate.</div>
+  <div id="viewBody" style="flex:1;display:flex;align-items:center;justify-content:center;width:100%;overflow:auto"></div>
+  <button class="btn pri" id="closeViewer">Close</button>
+</div>
+
+<script>
+(function(){
+'use strict';
+var $=function(id){return document.getElementById(id)};
+var $$=function(q,r){return Array.prototype.slice.call((r||document).querySelectorAll(q))};
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+
+/* ---------- storage ---------- */
+var storeOK=true;try{localStorage.setItem('jk26__t','1');localStorage.removeItem('jk26__t')}catch(e){storeOK=false}
+var store={get:function(k,d){try{var v=localStorage.getItem('jk26_'+k);return v?JSON.parse(v):d}catch(e){return d}},set:function(k,v){try{localStorage.setItem('jk26_'+k,JSON.stringify(v))}catch(e){}}};
+if(!storeOK)$('storeWarn').hidden=false;
+
+/* ---------- time helpers (Jakarta is UTC+7, no DST) ---------- */
+function at(d,h,m){return Date.UTC(2026,11,d,h-7,m||0)}
+var DAYS={26:{n:'Day 1',dow:'Sat'},27:{n:'Day 2',dow:'Sun'},29:{n:'Day 3',dow:'Tue'}};
+var tzOffsetMin=-new Date().getTimezoneOffset();
+var sameTz=tzOffsetMin===420;
+function localTime(ts){try{return new Date(ts).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})}catch(e){return ''}}
+
+/* ---------- routing ---------- */
+var TABS=['home','checklist','guide','ticket','outfit'],SUBS=['ls','bag','merch','there','back','cam'];
+var pending=null;
+function setSub(s){if(SUBS.indexOf(s)<0)s='ls';$$('#guideChips button').forEach(function(b){var on=b.dataset.sub===s;b.classList.toggle('on',on);b.setAttribute('aria-selected',String(on))});$$('.sub').forEach(function(el){el.hidden=el.dataset.sub!==s});store.set('sub',s)}
+function route(){
+  var h=location.hash.replace('#','').split('/'),t=h[0],s=h[1];
+  if(TABS.indexOf(t)<0)t='home';
+  $$('.view').forEach(function(v){v.hidden=v.dataset.view!==t});
+  $$('.tabbar button').forEach(function(b){if(b.dataset.tab===t)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
+  if(t==='guide')setSub(s||store.get('sub','ls'));
+  if(pending){var id=pending;pending=null;setTimeout(function(){flash(id)},40)}else window.scrollTo(0,0);
+}
+function go(path,anchor){var p=path.replace('#','');pending=anchor||null;if(location.hash.replace('#','')===p)route();else location.hash=p}
+function flash(id){var el=$(id);if(!el)return;
+  var lk=el.closest('.look');if(lk&&lk.hidden){$$('#vibeChips button').forEach(function(b){b.classList.toggle('on',b.dataset.v==='all')});$$('.look').forEach(function(c){c.hidden=false})}
+  var d=el.closest('details');if(d)d.open=true;
+  el.scrollIntoView({block:'start',behavior:'smooth'});el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash')}
+window.addEventListener('hashchange',route);
+$$('.tabbar button').forEach(function(b){b.addEventListener('click',function(){go(b.dataset.tab)})});
+$$('[data-go]').forEach(function(b){b.addEventListener('click',function(){go(b.dataset.go)})});
+$$('#guideChips button').forEach(function(b){b.addEventListener('click',function(){go('guide/'+b.dataset.sub)})});
+
+/* ---------- day + countdown ---------- */
+var day=store.get('day',0);
+if(!DAYS[day]){day=26;var nowTs=Date.now();[26,27,29].some(function(d){if(nowTs<at(d,23,0)){day=d;return true}return false})}
+function setDay(d){day=+d;store.set('day',day);$$('#daySeg button,#daySeg2 button').forEach(function(b){b.setAttribute('aria-pressed',String(+b.dataset.d===day))});
+  $('tkTitle').textContent=DAYS[day].n+' · '+DAYS[day].dow+' '+day+' Dec';renderTimeline();tick();renderCL();renderNow()}
+$$('#daySeg button,#daySeg2 button').forEach(function(b){b.addEventListener('click',function(){setDay(b.dataset.d)})});
+function tick(){
+  var show=at(day,19,0),ms=show-Date.now(),el=$('cd');
+  if(ms<=0){var after=Date.now()-show;el.className='cdmsg';el.textContent=after<5*36e5?"It's showtime. Enjoy it, ARMY! 💜":'What a night. Get home safe 💜';$('nextUp').textContent='';return}
+  el.className='cd';
+  var d=Math.floor(ms/864e5),h=Math.floor(ms/36e5)%24,m=Math.floor(ms/6e4)%60,s=Math.floor(ms/1e3)%60;
+  el.innerHTML=[[d,'days'],[h,'hours'],[m,'mins'],[s,'secs']].map(function(x){return '<div><b>'+String(x[0]).padStart(2,'0')+'</b><span>'+x[1]+'</span></div>'}).join('');
+  var next=null;[[11,0,'Venue gates open'],[16,30,'General door opens'],[19,0,'BTS on stage']].some(function(e){if(Date.now()<at(day,e[0],e[1])){next=e;return true}return false});
+  $('nextUp').textContent=next?'Next up: '+next[2]+' at '+String(next[0]).padStart(2,'0')+':'+String(next[1]).padStart(2,'0')+' WIB':'';
+}
+setInterval(tick,1000);
+
+var TL=[[9,0,'Wristband exchange (show day only)','Basketball Hall GBK, until 19:00'],[11,0,'Venue gates open','ARMY Zone and merch booths open'],[16,30,'General door opens','Entry for regular tickets'],[17,0,'ARMY Zone closes','Gift set pickup ends'],[19,0,'BTS on stage','Show start']];
+function renderTimeline(){
+  $('tl').innerHTML=TL.map(function(e){var ts=at(day,e[0],e[1]);var past=Date.now()>ts;
+    var t=String(e[0]).padStart(2,'0')+':'+String(e[1]).padStart(2,'0');
+    return '<li'+(past?' class="past"':'')+'><time>'+t+'</time><span><b>'+esc(e[2])+'</b><em>'+esc(e[3])+(sameTz?'':' · your time '+localTime(ts))+'</em></span></li>'}).join('');
+  $('tzNote').textContent=sameTz?'All times are Jakarta time (WIB).':'Times in WIB (UTC+7), with your phone\'s local time shown beside each.';
+}
+
+/* ---------- "do this now" ---------- */
+function renderNow(){
+  var now=Date.now(),first=at(26,0,0),last=at(29,23,59),b=$('nowBody'),t=$('nowT'),items=[];
+  if(now<first){var dd=Math.ceil((first-now)/864e5);t.textContent=dd+(dd===1?' day':' days')+' to Day 1';
+    var ex={26:'21, 24 or 26 Dec',27:'22, 25 or 27 Dec',29:'23, 28 or 29 Dec'}[day];
+    items=[['Exchange your e-voucher for a wristband ('+ex+')','ticket','c-tk-exch'],['Test your lightstick and pack spare batteries','guide/ls','c-ls-bat'],['Check the bag rules before you pack','guide/bag','c-bag-no'],['Pick your route to GBK','guide/there','c-there-mrt']]}
+  else if(now<=last){t.textContent='Show days are here';items=[['Today\'s checklist','checklist',null],['Getting home after the show','guide/back','c-back-hacks'],['Merch booths and pickup','guide/merch','c-merch-site'],['Rain plan and outfit','outfit','c-wx']]}
+  else{t.textContent='That\'s a wrap, ARMY 💜';items=[['Pop-up open until 3 Jan','guide/merch','c-merch-pop'],['Your saved tickets','ticket',null]]}
+  b.innerHTML=items.map(function(i,n){return '<button class="do" data-n="'+n+'"><span>'+esc(i[0])+'</span><svg class="ic"><use href="#i-chev"/></svg></button>'}).join('');
+  $$('.do',b).forEach(function(btn){btn.addEventListener('click',function(){var i=items[+btn.dataset.n];go(i[1],i[2])})});
+}
+
+/* ---------- checklist ---------- */
+var CL=[
+{g:'Sort these first',id:'c-cl-1',kw:'checklist voucher wristband id weverse popup',items:[
+ ['tix','Save your e-voucher and Order ID','Use the Tickets tab. Keep the original email too.',['ticket',null]],
+ ['ex26','Exchange your e-voucher for a wristband','Day 1: 21, 24 or 26 Dec at Basketball Hall GBK (Gate 2, 5 or 10).',['ticket','c-tk-exch'],[26]],
+ ['ex27','Exchange your e-voucher for a wristband','Day 2: 22, 25 or 27 Dec at Basketball Hall GBK (Gate 2, 5 or 10).',['ticket','c-tk-exch'],[27]],
+ ['ex29','Exchange your e-voucher for a wristband','Day 3: 23, 28 or 29 Dec at Basketball Hall GBK (Gate 2, 5 or 10).',['ticket','c-tk-exch'],[29]],
+ ['id','ID that matches the name on your voucher','KTP, passport, driving licence or student ID. Foreign visitors: original passport.'],
+ ['wv','Weverse app installed and logged in','Your merch pickup QR code lives there.'],
+ ['pu','Optional: book the Plaza Indonesia pop-up','Reservation reported as required.',['guide/merch','c-merch-pop']],
+ ['pk','Optional: reserve a Weverse PICKUP slot','Pick the time before you pay.',['guide/merch','c-merch-pick']]]},
+{g:'Night before: pack',id:'c-cl-2',kw:'checklist pack bag lightstick batteries power bank raincoat shoes outfit',items:[
+ ['ls','Lightstick, fresh batteries and two spare sets','3 AAA alkaline for the official lightstick.',['guide/ls','c-ls-bat']],
+ ['pb','Power bank charged (20,000 mAh or less), phone at 100%','Not an official limit: it was allowed at earlier concerts.',['guide/bag','c-bag-size']],
+ ['pair','Lightstick updated and paired to your seat','Ver.4: firmware update, then Concert Mode.',['guide/ls','c-ls-pair']],
+ ['free','Freebies packed small, ready to swap','Arrive 2–3 hours early to swap them.',['guide/merch','c-merch-free']],
+ ['shots','Screenshots of your ticket, wristband info and route','Signal can be poor in a packed stadium.'],
+ ['cash','ID, wallet and some rupiah cash'],
+ ['rain','Light poncho or raincoat (no umbrellas)','Zip pouch for your phone is a bonus.',['outfit','c-wx']],
+ ['care','Mask, wet tissues, sanitiser, sunscreen, deodorant'],
+ ['bag','Small bag checked against the banned list','No outside food or drink, no tablets, no selfie sticks.',['guide/bag','c-bag-no']],
+ ['shoes','Comfortable, broken-in shoes'],
+ ['fit','Outfit laid out: nothing oversized or sharp','Banners and fans A3 or smaller.',['outfit','c-o-rules']]]},
+{g:'Flying in or out',id:'c-cl-3',kw:'checklist flying airport lightstick batteries sim grab cash',items:[
+ ['fl1','Spare batteries and power bank in your cabin bag','Spare lithium batteries and power banks can\'t go in checked bags.',['guide/ls','c-ls-fly']],
+ ['fl2','Lightstick wrapped in your cabin bag, batteries out'],
+ ['fl3','Grab app, eSIM or local SIM, rupiah cash','',['guide/there','c-there-abroad']],
+ ['fl4','Airport to hotel route saved offline']]},
+{g:'Show day',id:'c-cl-4',kw:'checklist show day timeline gates door arrive eat water home',items:[
+ ['d1','Eat properly and drink water before you queue','Outside food and drink can\'t go in.'],
+ ['d2','Sunscreen on, poncho in the bag'],
+ ['d3','Leave early: venue gates open 11:00, door 16:30','',['home',null]],
+ ['d4','Wristband on and kept on','Only the wristband gets you in, not the voucher.'],
+ ['d5','ARMY Zone and merch before the rush','ARMY Zone 11:00–17:00.',['guide/merch','c-merch-az']],
+ ['d6','Find your gate and seat well before 19:00','Use the gate on your ticket or wristband.',['guide/there','c-there-gates']],
+ ['d7','Phone above 80%, share live location with a friend'],
+ ['d8','Decide your way home and a meeting point','',['guide/back','c-back-hacks']]]}
+];
+function clState(){return store.get('cl',{})}
+function visibleItems(){var out=[];CL.forEach(function(g){g.items.forEach(function(i){if(!i[4]||i[4].indexOf(day)>=0)out.push(i)})});return out}
+function renderCL(){
+  var st=clState(),html='',done=0,total=0;
+  CL.forEach(function(g){
+    var its=g.items.filter(function(i){return !i[4]||i[4].indexOf(day)>=0});
+    html+='<div class="card" id="'+g.id+'" data-s="Checklist: '+esc(g.g)+'" data-kw="'+esc(g.kw)+'"><h3>'+esc(g.g)+'</h3>';
+    its.forEach(function(i){var k=day+':'+i[0],on=!!st[k];total++;if(on)done++;
+      html+='<label class="ck"><input type="checkbox" data-k="'+esc(k)+'"'+(on?' checked':'')+'><span class="t"><b style="font-weight:600">'+esc(i[1])+'</b>'+(i[2]?'<small>'+esc(i[2])+'</small>':'')+'</span>'+(i[3]?'<button type="button" class="go" data-p="'+esc(i[3][0])+'" data-a="'+esc(i[3][1]||'')+'" aria-label="Open related guide">Open ›</button>':'')+'</label>'});
+    html+='</div>'});
+  $('clBody').innerHTML=html;
+  $('progT').textContent=done+' of '+total+' done';$('progB').style.width=(total?Math.round(done/total*100):0)+'%';
+  $$('#clBody input').forEach(function(c){c.addEventListener('change',function(){var s=clState();if(c.checked)s[c.dataset.k]=1;else delete s[c.dataset.k];store.set('cl',s);var d=0,t=0;$$('#clBody input').forEach(function(x){t++;if(x.checked)d++});$('progT').textContent=d+' of '+t+' done';$('progB').style.width=Math.round(d/t*100)+'%'})});
+  $$('#clBody .go').forEach(function(b){b.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();go(b.dataset.p,b.dataset.a||null)})});
+}
+var resetArm=null;
+$('resetCl').addEventListener('click',function(){var b=$('resetCl');if(!resetArm){resetArm=setTimeout(function(){resetArm=null;b.textContent='Reset this day'},3000);b.textContent='Tap again to reset';return}
+  clearTimeout(resetArm);resetArm=null;b.textContent='Reset this day';var s=clState();Object.keys(s).forEach(function(k){if(k.indexOf(day+':')===0)delete s[k]});store.set('cl',s);renderCL()});
+
+/* ---------- outfit filter ---------- */
+$$('#vibeChips button').forEach(function(b){b.addEventListener('click',function(){var v=b.dataset.v;$$('#vibeChips button').forEach(function(x){x.classList.toggle('on',x===b)});$$('.look').forEach(function(c){c.hidden=!(v==='all'||c.dataset.v===v)})})});
+
+/* ---------- ticket vault ---------- */
+var db=null,dbErr=false;
+function openDB(){return new Promise(function(res,rej){
+  if(!window.indexedDB){dbErr=true;return rej(new Error('no idb'))}
+  var r;try{r=indexedDB.open('jk26-files',1)}catch(e){dbErr=true;return rej(e)}
+  r.onupgradeneeded=function(){r.result.createObjectStore('f',{keyPath:'id'})};
+  r.onsuccess=function(){db=r.result;res(db)};r.onerror=function(){dbErr=true;rej(r.error)}})}
+function idb(mode,fn){return openDB().then(function(){return new Promise(function(res,rej){var tx=db.transaction('f',mode),os=tx.objectStore('f'),rq=fn(os);tx.oncomplete=function(){res(rq&&rq.result)};tx.onerror=function(){rej(tx.error)};tx.onabort=function(){rej(tx.error)}})})}
+var putFile=function(id,blob){return idb('readwrite',function(os){return os.put({id:id,blob:blob})})};
+var getFile=function(id){return idb('readonly',function(os){return os.get(id)})};
+var delFile=function(id){return idb('readwrite',function(os){return os['delete'](id)})};
+
+var tickets=store.get('tickets',[]),editing=null,urls=[];
+function uid(){return 't'+Date.now().toString(36)+Math.random().toString(36).slice(2,6)}
+function copyText(txt,btn){var done=function(){var o=btn.innerHTML;btn.textContent='Copied';setTimeout(function(){btn.innerHTML=o},1200)};
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).then(done,fallback);else fallback();
+  function fallback(){var ta=document.createElement('textarea');ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done()}catch(e){}ta.remove()}}
+function renderTickets(){
+  urls.forEach(function(u){URL.revokeObjectURL(u)});urls=[];
+  var list=$('tkList');
+  $('tkCount').textContent=tickets.length?tickets.length+(tickets.length===1?' ticket':' tickets'):'';
+  if(!tickets.length){list.innerHTML='<div class="empty"><b style="color:var(--ink)">No tickets saved yet</b><br>Add your ticket number and a photo of the e-voucher below.</div>';return}
+  var sorted=tickets.slice().sort(function(a,b){return a.day-b.day||a.ts-b.ts});
+  list.innerHTML=sorted.map(function(t){
+    var row=function(l,v,copy){return v?'<dt>'+l+'</dt><dd>'+esc(v)+(copy?'<button type="button" class="copy" data-copy="'+esc(v)+'" aria-label="Copy '+l+'"><svg class="ic"><use href="#i-copy"/></svg>Copy</button>':'')+'</dd>':''};
+    return '<article class="tk" data-id="'+t.id+'"><header><div><b>'+DAYS[t.day].n+' · '+DAYS[t.day].dow+' '+t.day+' Dec</b><br><span>GBK Main Stadium · 19:00 WIB</span></div><span>'+esc(t.cat||'')+'</span></header>'
+    +'<div class="bd"><dl class="kv">'+row('Order ID',t.order,1)+row('Ticket no.',t.tno,1)+row('Seat',t.seat)+row('Name',t.name)+'</dl>'
+    +(t.fileId?'<div class="att"><div class="noimg" data-thumb="'+t.fileId+'">Loading…</div><div><button type="button" class="btn pri sm" data-show="'+t.id+'">Show ticket</button><div class="small" style="margin-top:6px">'+esc(t.fileName||'')+'</div></div></div>':'')
+    +'<label class="ck" style="padding:12px 0 0;border:0"><input type="checkbox" data-ex="'+t.id+'"'+(t.exch?' checked':'')+'><span class="t"><b style="font-weight:600">Wristband collected</b></span></label>'
+    +'<div class="row"><button type="button" class="btn sm" data-edit="'+t.id+'">Edit</button><button type="button" class="btn sm" data-del="'+t.id+'" data-arm="0">Delete</button></div></div></article>'}).join('');
+  $$('[data-copy]',list).forEach(function(b){b.addEventListener('click',function(){copyText(b.dataset.copy,b)})});
+  $$('[data-ex]',list).forEach(function(c){c.addEventListener('change',function(){var t=tickets.filter(function(x){return x.id===c.dataset.ex})[0];if(t){t.exch=c.checked;store.set('tickets',tickets)}})});
+  $$('[data-edit]',list).forEach(function(b){b.addEventListener('click',function(){startEdit(b.dataset.edit)})});
+  $$('[data-del]',list).forEach(function(b){b.addEventListener('click',function(){if(b.dataset.arm==='0'){b.dataset.arm='1';b.textContent='Tap again to delete';setTimeout(function(){if(b.isConnected){b.dataset.arm='0';b.textContent='Delete'}},3000);return}
+    var t=tickets.filter(function(x){return x.id===b.dataset.del})[0];tickets=tickets.filter(function(x){return x.id!==b.dataset.del});store.set('tickets',tickets);if(t&&t.fileId)delFile(t.fileId).catch(function(){});renderTickets()})});
+  $$('[data-show]',list).forEach(function(b){b.addEventListener('click',function(){showTicket(b.dataset.show)})});
+  sorted.forEach(function(t){if(!t.fileId)return;var th=list.querySelector('[data-thumb="'+t.fileId+'"]');
+    getFile(t.fileId).then(function(r){if(!th)return;if(!r||!r.blob){th.textContent='File missing';return}
+      if(/^image\//.test(r.blob.type)){var u=URL.createObjectURL(r.blob);urls.push(u);var im=new Image();im.src=u;im.alt='Saved ticket';th.replaceWith(im)}else th.textContent='PDF'}).catch(function(){if(th)th.textContent='Unavailable'})});
+}
+function showTicket(id){var t=tickets.filter(function(x){return x.id===id})[0];if(!t||!t.fileId)return;
+  getFile(t.fileId).then(function(r){if(!r||!r.blob)return;var u=URL.createObjectURL(r.blob);urls.push(u);var vb=$('viewBody');
+    if(/^image\//.test(r.blob.type)){vb.innerHTML='';var im=new Image();im.src=u;im.alt='Your ticket';vb.appendChild(im)}
+    else{vb.innerHTML='<a class="btn pri" target="_blank" rel="noopener" href="'+u+'">Open PDF</a>'}
+    $('viewer').hidden=false;$('closeViewer').focus()})}
+$('closeViewer').addEventListener('click',function(){$('viewer').hidden=true;$('viewBody').innerHTML=''});
+function msg(text,ok){var m=$('formMsg');m.hidden=!text;m.textContent=text||'';m.className='note'+(ok?' ok':'')}
+function resetForm(){editing=null;$('tkForm').reset();$('formT').textContent='Add a ticket';$('saveTk').textContent='Save ticket';$('cancelEdit').hidden=true;$('fileNote').textContent=dbErr?'This browser can\'t store photos, but your numbers will still save.':'';$('f-day').value=String(day)}
+function startEdit(id){var t=tickets.filter(function(x){return x.id===id})[0];if(!t)return;editing=id;
+  $('f-day').value=String(t.day);$('f-cat').value=t.cat||'';$('f-seat').value=t.seat||'';$('f-order').value=t.order||'';$('f-tno').value=t.tno||'';$('f-name').value=t.name||'';$('f-file').value='';
+  $('formT').textContent='Edit ticket';$('saveTk').textContent='Save changes';$('cancelEdit').hidden=false;$('fileNote').textContent=t.fileId?'Current file: '+(t.fileName||'saved')+'. Choose a new one to replace it.':'';msg('');
+  $('tkForm').scrollIntoView({behavior:'smooth',block:'start'})}
+$('cancelEdit').addEventListener('click',function(){resetForm();msg('')});
+$('tkForm').addEventListener('submit',function(e){e.preventDefault();
+  var d={day:+$('f-day').value,cat:$('f-cat').value.trim(),seat:$('f-seat').value.trim(),order:$('f-order').value.trim(),tno:$('f-tno').value.trim(),name:$('f-name').value.trim()};
+  var file=$('f-file').files[0],old=editing?tickets.filter(function(x){return x.id===editing})[0]:null;
+  if(!d.order&&!d.tno&&!file&&!(old&&old.fileId)){msg('Add an Order ID, a ticket number, or attach the ticket.');return}
+  if(file&&file.size>10*1024*1024){msg('That file is over 10 MB. Try a smaller photo or screenshot.');return}
+  var id=old?old.id:uid(),fileId=old?old.fileId:null,fileName=old?old.fileName:null;
+  var finish=function(){var rec={id:id,day:d.day,cat:d.cat,seat:d.seat,order:d.order,tno:d.tno,name:d.name,exch:old?old.exch:false,fileId:fileId,fileName:fileName,ts:old?old.ts:Date.now()};
+    if(old)tickets=tickets.map(function(x){return x.id===id?rec:x});else tickets.push(rec);
+    store.set('tickets',tickets);resetForm();renderTickets();msg('Saved on this phone.',true);setTimeout(function(){msg('')},2500)};
+  if(file){var nid='f'+id;putFile(nid,file).then(function(){if(old&&old.fileId&&old.fileId!==nid)delFile(old.fileId).catch(function(){});fileId=nid;fileName=file.name;finish()}).catch(function(){msg('Your numbers were not saved because the browser blocked storing the file. Try without the attachment, or a different browser.')})}
+  else finish()});
+$('f-file').addEventListener('change',function(){var f=this.files[0];if(f&&f.size>10*1024*1024)$('fileNote').textContent='That file is over 10 MB.';else if(f)$('fileNote').textContent=f.name});
+
+/* ---------- search ---------- */
+var IDX=[],SYN={
+ plane:['flight','fly','flying','airport','cabin','air'],flight:['plane','fly','flying','airport','cabin'],fly:['plane','flight','flying','cabin'],
+ batteries:['battery','aaa','alkaline'],battery:['batteries','aaa','alkaline'],powerbank:['power bank','mah'],pair:['pairing','connect','bluetooth'],connect:['pair','bluetooth'],freebies:['freebie','photocard','swap'],photocard:['freebies','swap','holder'],
+ train:['mrt','krl','lrt','station'],mrt:['train','station','metro'],metro:['mrt'],bus:['transjakarta','halte'],taxi:['grab','gojek','ride'],uber:['grab'],
+ umbrella:['rain','poncho','raincoat','payung'],rain:['poncho','umbrella','raincoat','weather','wet'],raincoat:['poncho','rain'],weather:['rain','forecast','bmkg','hot'],
+ merchandise:['merch'],shop:['merch','weverse','pickup'],souvenir:['merch'],popup:['pop-up','pop up'],
+ voucher:['wristband','exchange','e-voucher'],exchange:['wristband','voucher'],wristband:['exchange','voucher'],
+ food:['outside','drink'],water:['drink'],camera:['filming','photo','video','livestream','iphone'],iphone:['camera','photo','video'],video:['camera','filming'],photo:['camera','filming'],
+ bring:['carry','allowed','pack'],pack:['bring','carry','bag'],backpack:['bag'],
+ clothes:['outfit','wear'],wear:['outfit'],dress:['outfit'],fashion:['outfit'],
+ home:['back','after','leave'],leave:['home','back','after'],exit:['home','back','gate'],
+ time:['timings','schedule','gate','door'],schedule:['timings','time','rundown'],start:['show','time','19:00'],
+ sim:['esim','data','abroad'],money:['cash','idr','rupiah'],cash:['idr','rupiah'],visa:['passport'],
+ locker:['storage','bag'],hotel:['stay','accommodation'],scalper:['jastip','resale','scam'],resale:['scalper','jastip','scam']};
+var POP=['Lightstick on a plane','Pair my lightstick','Power bank limit','Freebies','Wristband exchange','Bag rules','Which MRT station?','Can I bring an umbrella?','Getting home after','Merch booths','iPhone camera settings','Rain plan'];
+var POPQ={'Lightstick on a plane':'lightstick plane','Wristband exchange':'wristband exchange','Bag rules':'bag banned','Which MRT station?':'mrt station','Can I bring an umbrella?':'umbrella','Getting home after':'getting home','Merch booths':'merch booth','Rain plan':'rain','iPhone camera settings':'iphone camera'};
+function plain(el){var h=el.innerHTML.replace(/<button[^>]*class="go"[\s\S]*?<\/button>/g,' ').replace(/<svg[\s\S]*?<\/svg>/g,' ').replace(/<[^>]+>/g,' ');var t=document.createElement('textarea');t.innerHTML=h;return t.value.replace(/\s+/g,' ').trim()}
+function buildIndex(){IDX=[];$$('[data-s]').forEach(function(el){
+  var view=el.closest('.view'),sub=el.closest('.sub'),h=el.querySelector('h3');
+  var title=(el.dataset.s||(h&&h.textContent)||'').trim();
+  IDX.push({id:el.id,title:title,tl:title.toLowerCase(),kw:(el.dataset.kw||'').toLowerCase(),body:plain(el),bl:plain(el).toLowerCase(),tab:view?view.dataset.view:'home',sub:sub?sub.dataset.sub:null})})}
+var CRUMB={home:'Home',checklist:'Checklist',guide:'Guide',ticket:'Tickets',outfit:'Outfit'},SUBN={ls:'Lightstick',bag:'What to carry',merch:'Merch',there:'Get there',back:'Get home',cam:'Camera tips'};
+function variants(t){var v=[t];(SYN[t]||[]).forEach(function(x){v.push(x)});if(t.length>3&&/s$/.test(t))v.push(t.slice(0,-1));return v}
+function runSearch(q){
+  q=q.toLowerCase().trim();if(!q)return[];var terms=q.split(/[\s,]+/).filter(function(x){return x.length>1||/\d/.test(x)});if(!terms.length)return[];
+  function score(e,needAll){var tot=0;for(var i=0;i<terms.length;i++){var vs=variants(terms[i]),best=0;
+      vs.forEach(function(v,vi){var w=vi===0?1:.7;if(e.tl.indexOf(v)>=0)best=Math.max(best,5*w);if(e.kw.indexOf(v)>=0)best=Math.max(best,3*w);if(e.bl.indexOf(v)>=0)best=Math.max(best,1*w)});
+      if(!best&&needAll)return 0;tot+=best}return tot}
+  var r=IDX.map(function(e){return {e:e,s:score(e,true)}}).filter(function(x){return x.s>0});
+  if(!r.length)r=IDX.map(function(e){return {e:e,s:score(e,false)}}).filter(function(x){return x.s>0});
+  r.sort(function(a,b){return b.s-a.s});return r.slice(0,8).map(function(x){return x.e})}
+function snippet(e,terms){var bl=e.bl,pos=-1;for(var i=0;i<terms.length&&pos<0;i++){pos=bl.indexOf(terms[i])}
+  if(pos<0)pos=0;var s=Math.max(0,pos-40),txt=e.body.slice(s,s+130);return (s>0?'…':'')+txt+(s+130<e.body.length?'…':'')}
+function hl(txt,terms){var out=esc(txt);terms.forEach(function(t){if(t.length<2)return;var re=new RegExp('('+t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','ig');out=out.replace(re,'<mark>$1</mark>')});return out}
+var sheet=$('searchSheet'),qi=$('q'),lastFocus=null;
+function openSearch(pre){lastFocus=document.activeElement;if(!IDX.length)buildIndex();sheet.hidden=false;['.top','main','.tabbar'].forEach(function(s){var el=document.querySelector(s);if(el)el.setAttribute('inert','')});
+  qi.value=pre||'';renderSearch();setTimeout(function(){qi.focus()},30)}
+function closeSearch(){sheet.hidden=true;['.top','main','.tabbar'].forEach(function(s){var el=document.querySelector(s);if(el)el.removeAttribute('inert')});if(lastFocus&&lastFocus.focus)setTimeout(function(){lastFocus.focus()},0)}
+function phaseSuggest(){var n=Date.now();
+  if(n<at(26,0,0))return['Wristband exchange','Lightstick on a plane','Bag rules','Which MRT station?'];
+  if(n<=at(29,23,59))return['Getting home after','Merch booths','Bag rules','Rain plan'];
+  return['Pop-up reservation','Weverse pickup']}
+function chipHTML(list){return list.map(function(p){return '<button class="chip" data-q="'+esc(POPQ[p]||p)+'">'+esc(p)+'</button>'}).join('')}
+function renderSearch(){
+  var q=qi.value,body=$('qBody');
+  if(!q.trim()){
+    body.innerHTML='<h4>Suggested for now</h4><div class="chips" style="margin:0;padding:0;flex-wrap:wrap;overflow:visible">'+chipHTML(phaseSuggest())+'</div>'
+    +'<h4>Popular</h4><div class="chips" style="margin:0;padding:0;flex-wrap:wrap;overflow:visible">'+chipHTML(POP)+'</div>'
+    +'<h4>Jump to</h4>'+[['Checklist','checklist','c-cl-1'],['Lightstick and flying','guide/ls','c-ls-fly'],['Merch and pickup','guide/merch','c-merch-site'],['Get there','guide/there','c-there-mrt'],['What to carry','guide/bag','c-bag-yes'],['Get home','guide/back','c-back-hacks'],['My tickets','ticket',null],['Outfit inspo','outfit','c-wx']].map(function(j){return '<button class="res" data-j="'+j[1]+'" data-a="'+(j[2]||'')+'"><b>'+esc(j[0])+'</b></button>'}).join('');
+  }else{
+    var terms=q.toLowerCase().split(/[\s,]+/).filter(Boolean),res=runSearch(q);
+    if(!res.length){body.innerHTML='<p><b>No match for “'+esc(q)+'”.</b></p><p class="small">Try a simpler word, or tap one of these:</p><div class="chips" style="margin:0;padding:0;flex-wrap:wrap;overflow:visible">'+chipHTML(POP)+'</div>';}
+    else body.innerHTML='<h4>'+res.length+(res.length===1?' result':' results')+'</h4>'+res.map(function(e,i){var c=CRUMB[e.tab]+(e.sub?' › '+SUBN[e.sub]:'');
+      return '<button class="res" data-i="'+i+'"><span class="crumb">'+esc(c)+'</span><b>'+esc(e.title)+'</b><small>'+hl(snippet(e,terms),terms)+'</small></button>'}).join('');
+    body._res=res}
+  $$('.chip',body).forEach(function(c){c.className='';c.style.cssText='border:1px solid var(--line);background:var(--card);border-radius:99px;padding:8px 14px;font-size:14px;font-weight:600;min-height:40px';c.addEventListener('click',function(){qi.value=c.dataset.q;renderSearch()})});
+  $$('[data-j]',body).forEach(function(b){b.addEventListener('click',function(){closeSearch();go(b.dataset.j,b.dataset.a||null)})});
+  $$('[data-i]',body).forEach(function(b){b.addEventListener('click',function(){pick(body._res[+b.dataset.i])})})}
+function pick(e){closeSearch();var p=e.tab+(e.sub?'/'+e.sub:'');go(p,e.id)}
+qi.addEventListener('input',renderSearch);
+qi.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();var b=$('qBody');if(b._res&&b._res.length&&qi.value.trim())pick(b._res[0])}});
+sheet.addEventListener('keydown',function(e){if(e.key==='Escape')closeSearch()});
+var cr=$('camRules');if(cr)cr.addEventListener('click',function(){go('guide/bag','c-bag-cam')});
+$('openSearch').addEventListener('click',function(){openSearch()});$('fakeSearch').addEventListener('click',function(){openSearch()});$('closeSearch').addEventListener('click',closeSearch);
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!$('viewer').hidden)$('closeViewer').click()});
+$('homeChips').innerHTML=POP.map(function(p){return '<button data-q="'+esc(POPQ[p]||p)+'">'+esc(p)+'</button>'}).join('');
+$$('#homeChips button').forEach(function(b){b.addEventListener('click',function(){openSearch(b.dataset.q)})});
+
+/* ---------- online state, install, service worker ---------- */
+function netState(){$('net').hidden=navigator.onLine}
+window.addEventListener('online',netState);window.addEventListener('offline',netState);netState();
+var deferred=null;window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferred=e;$('installBtn').hidden=false});
+$('installBtn').addEventListener('click',function(){if(!deferred)return;deferred.prompt();deferred=null;$('installBtn').hidden=true});
+if('serviceWorker' in navigator&&location.protocol==='https:'&&!/(^|\.)claude\.(ai|site)$|claudeusercontent/.test(location.hostname)){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}
+
+/* ---------- init ---------- */
+renderTickets();resetForm();setDay(day);route();buildIndex();
+})();
+</script>
+<script>
+/* Vercel Speed Insights + Web Analytics: anonymous, cookie-free. Loaded only on the Vercel-hosted site,
+   never inside Claude or on localhost, so nothing breaks where the /_vercel routes don't exist. */
+(function(){
+  try{
+    var h=location.hostname;
+    if(location.protocol!=='https:'||/(^|\.)claude\.(ai|site)$|claudeusercontent|localhost|127\.0\.0\.1/.test(h))return;
+    window.si=window.si||function(){(window.siq=window.siq||[]).push(arguments)};
+    window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};
+    var standalone=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone;
+    window.vaq=window.vaq||[];window.vaq.push(['beforeSend',function(e){if(standalone&&e&&e.url){try{var u=new URL(e.url);u.searchParams.set('src','app');e.url=u.toString()}catch(x){}}return e}]);
+    ['/_vercel/speed-insights/script.js','/_vercel/insights/script.js'].forEach(function(src){var t=document.createElement('script');t.defer=true;t.src=src;document.body.appendChild(t)});
+  }catch(e){}
+})();
+</script>
+</body>
+</html>
